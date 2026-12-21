@@ -32,8 +32,8 @@ rungs:
 **Practical use:** a checklist for judging any new tracking metric, and a rough agility estimate for linemen
 who skip the 3-cone and shuttle.
 
-**Limits:** each NFL test has only 50 to 70 players, so these results rule out large, dependable effects, not
-small ones. The test of WR movement in games is inconclusive because its positive control failed. The ladder
+**Limits:** each NFL test has only 50 to 70 players, so we can say that no large, dependable effect
+showed up, not that the effect is zero. The test of WR movement in games is inconclusive because its positive control failed. The ladder
 framing came after the individual tests, which were pre-registered. All results are associations, not causal
 effects.
 
