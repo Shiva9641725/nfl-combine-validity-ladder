@@ -1,0 +1,22 @@
+# Competition data must never be committed or published (CC BY-NC 4.0, no redistribution)
+data/
+*.csv
+*.parquet
+*.zip
+
+# Outputs that show or embed raw tracking, or profile the raw files in detail
+results/figures/eda/
+results/figures/*.svg
+reports/data_audit_stats.json
+
+# Duplicate images sized for the Kaggle gallery
+results/figures/kaggle_gallery/
+
+# Machine-specific paths
+configs/local_paths.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
