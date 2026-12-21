@@ -1,0 +1,572 @@
+{
+ "seed": 2027,
+ "detection_rate": {
+  "OUT": 0.73,
+  "HITCH": 0.289,
+  "IN": 0.635,
+  "CORNER": 0.371
+ },
+ "game_breaks": 6743,
+ "positive_control": {
+  "metric": "v_entry",
+  "min_n": 5,
+  "residualize": true,
+  "players": 66,
+  "n_per_route": {
+   "OUT": 58,
+   "HITCH": 53,
+   "IN": 60,
+   "CORNER": 45
+  },
+  "matched": {
+   "OUT": 0.096,
+   "HITCH": -0.008,
+   "IN": 0.061,
+   "CORNER": -0.111
+  },
+  "mean_matched": 0.009795892418296325,
+  "p_perm_one_sided": 0.4437112577484503,
+  "ci": [
+   -0.13613064261490912,
+   0.1560454681816279
+  ],
+  "R": [
+   [
+    0.096,
+    0.044,
+    0.21,
+    -0.163
+   ],
+   [
+    0.161,
+    -0.008,
+    -0.024,
+    0.126
+   ],
+   [
+    0.125,
+    0.038,
+    0.061,
+    0.113
+   ],
+   [
+    0.085,
+    -0.217,
+    0.103,
+    -0.111
+   ]
+  ],
+  "D": -0.04035038818495589,
+  "p_D": 0.7083333333333334,
+  "composite_rho": 0.07500260933096756,
+  "composite_ci": [
+   -0.16798894102871303,
+   0.31278628857740587
+  ],
+  "composite_n": 66,
+  "partial": {
+   "OUT": {
+    "rho": 0.074,
+    "n": 53
+   },
+   "HITCH": {
+    "rho": 0.049,
+    "n": 49
+   },
+   "IN": {
+    "rho": 0.095,
+    "n": 56
+   },
+   "CORNER": {
+    "rho": -0.093,
+    "n": 43
+   }
+  },
+  "partial_mean": 0.031094548330547204,
+  "split_half_game": {
+   "OUT": {
+    "players": 50,
+    "r": 0.343,
+    "spearman_brown": 0.511
+   },
+   "HITCH": {
+    "players": 45,
+    "r": 0.447,
+    "spearman_brown": 0.618
+   },
+   "IN": {
+    "players": 56,
+    "r": 0.549,
+    "spearman_brown": 0.709
+   },
+   "CORNER": {
+    "players": 36,
+    "r": 0.548,
+    "spearman_brown": 0.708
+   }
+  }
+ },
+ "primary": {
+  "metric": "speed_retention",
+  "min_n": 5,
+  "residualize": true,
+  "players": 66,
+  "n_per_route": {
+   "OUT": 58,
+   "HITCH": 53,
+   "IN": 60,
+   "CORNER": 45
+  },
+  "matched": {
+   "OUT": -0.063,
+   "HITCH": -0.08,
+   "IN": -0.158,
+   "CORNER": 0.093
+  },
+  "mean_matched": -0.05198534433372043,
+  "p_perm_one_sided": 0.7756448710257948,
+  "ci": [
+   -0.20510553341027876,
+   0.09567237132499858
+  ],
+  "R": [
+   [
+    -0.063,
+    0.028,
+    -0.225,
+    -0.15
+   ],
+   [
+    0.069,
+    -0.08,
+    0.145,
+    -0.046
+   ],
+   [
+    -0.019,
+    -0.01,
+    -0.158,
+    -0.059
+   ],
+   [
+    0.011,
+    0.216,
+    0.078,
+    0.093
+   ]
+  ],
+  "D": -0.05521491003887368,
+  "p_D": 0.8333333333333334,
+  "composite_rho": -0.056340674251122026,
+  "composite_ci": [
+   -0.32077837119942576,
+   0.20230856104905354
+  ],
+  "composite_n": 66,
+  "partial": {
+   "OUT": {
+    "rho": -0.091,
+    "n": 53
+   },
+   "HITCH": {
+    "rho": -0.039,
+    "n": 49
+   },
+   "IN": {
+    "rho": -0.205,
+    "n": 56
+   },
+   "CORNER": {
+    "rho": 0.034,
+    "n": 43
+   }
+  },
+  "partial_mean": -0.07521189562441358,
+  "split_half_game": {
+   "OUT": {
+    "players": 50,
+    "r": 0.425,
+    "spearman_brown": 0.597
+   },
+   "HITCH": {
+    "players": 45,
+    "r": 0.09,
+    "spearman_brown": 0.164
+   },
+   "IN": {
+    "players": 56,
+    "r": 0.51,
+    "spearman_brown": 0.676
+   },
+   "CORNER": {
+    "players": 36,
+    "r": 0.388,
+    "spearman_brown": 0.559
+   }
+  }
+ },
+ "secondary": [
+  {
+   "metric": "peak_decel",
+   "min_n": 5,
+   "residualize": true,
+   "players": 66,
+   "n_per_route": {
+    "OUT": 58,
+    "HITCH": 53,
+    "IN": 60,
+    "CORNER": 45
+   },
+   "matched": {
+    "OUT": -0.165,
+    "HITCH": 0.174,
+    "IN": -0.099,
+    "CORNER": 0.234
+   },
+   "mean_matched": 0.03593676081556475,
+   "p_perm_one_sided": 0.3085382923415317,
+   "ci": [
+    -0.11249371685861365,
+    0.174451280776833
+   ],
+   "R": [
+    [
+     -0.165,
+     -0.181,
+     -0.167,
+     -0.099
+    ],
+    [
+     -0.069,
+     0.174,
+     0.095,
+     -0.087
+    ],
+    [
+     -0.069,
+     -0.06,
+     -0.099,
+     0.148
+    ],
+    [
+     0.07,
+     -0.119,
+     0.13,
+     0.234
+    ]
+   ],
+   "D": 0.06993568254183977,
+   "p_D": 0.16666666666666666,
+   "composite_rho": 0.03984970253626971,
+   "composite_ci": [
+    -0.2153935277281838,
+    0.28898949457255557
+   ],
+   "composite_n": 66,
+   "partial": {
+    "OUT": {
+     "rho": -0.177,
+     "n": 53
+    },
+    "HITCH": {
+     "rho": 0.213,
+     "n": 49
+    },
+    "IN": {
+     "rho": -0.115,
+     "n": 56
+    },
+    "CORNER": {
+     "rho": 0.17,
+     "n": 43
+    }
+   },
+   "partial_mean": 0.022752032052590365,
+   "split_half_game": {
+    "OUT": {
+     "players": 50,
+     "r": 0.509,
+     "spearman_brown": 0.675
+    },
+    "HITCH": {
+     "players": 45,
+     "r": 0.286,
+     "spearman_brown": 0.444
+    },
+    "IN": {
+     "players": 56,
+     "r": 0.513,
+     "spearman_brown": 0.678
+    },
+    "CORNER": {
+     "players": 36,
+     "r": 0.351,
+     "spearman_brown": 0.519
+    }
+   },
+   "q_bh": 0.6170765846830634
+  },
+  {
+   "metric": "speed_lost",
+   "min_n": 5,
+   "residualize": true,
+   "players": 66,
+   "n_per_route": {
+    "OUT": 58,
+    "HITCH": 53,
+    "IN": 60,
+    "CORNER": 45
+   },
+   "matched": {
+    "OUT": -0.139,
+    "HITCH": 0.021,
+    "IN": -0.103,
+    "CORNER": 0.088
+   },
+   "mean_matched": -0.03321137307367905,
+   "p_perm_one_sided": 0.6994601079784043,
+   "ci": [
+    -0.19794313780926442,
+    0.12167865728089666
+   ],
+   "R": [
+    [
+     -0.139,
+     -0.131,
+     -0.166,
+     -0.314
+    ],
+    [
+     0.088,
+     0.021,
+     0.209,
+     -0.077
+    ],
+    [
+     0.035,
+     0.055,
+     -0.103,
+     -0.062
+    ],
+    [
+     0.096,
+     0.071,
+     0.064,
+     0.088
+    ]
+   ],
+   "D": -0.022205156611281973,
+   "p_D": 0.75,
+   "composite_rho": -0.013213652019622171,
+   "composite_ci": [
+    -0.27102641740387007,
+    0.23841941620698276
+   ],
+   "composite_n": 66,
+   "partial": {
+    "OUT": {
+     "rho": -0.154,
+     "n": 53
+    },
+    "HITCH": {
+     "rho": 0.08,
+     "n": 49
+    },
+    "IN": {
+     "rho": -0.124,
+     "n": 56
+    },
+    "CORNER": {
+     "rho": 0.033,
+     "n": 43
+    }
+   },
+   "partial_mean": -0.04115390831049149,
+   "split_half_game": {
+    "OUT": {
+     "players": 50,
+     "r": 0.492,
+     "spearman_brown": 0.659
+    },
+    "HITCH": {
+     "players": 45,
+     "r": 0.218,
+     "spearman_brown": 0.358
+    },
+    "IN": {
+     "players": 56,
+     "r": 0.538,
+     "spearman_brown": 0.699
+    },
+    "CORNER": {
+     "players": 36,
+     "r": 0.333,
+     "spearman_brown": 0.499
+    }
+   },
+   "q_bh": 0.6994601079784043
+  }
+ ],
+ "sensitivity": {
+  "speed_retention_min10": {
+   "metric": "speed_retention",
+   "min_n": 10,
+   "residualize": true,
+   "players": 59,
+   "n_per_route": {
+    "OUT": 48,
+    "HITCH": 42,
+    "IN": 51,
+    "CORNER": 31
+   },
+   "matched": {
+    "OUT": -0.032,
+    "HITCH": -0.061,
+    "IN": -0.159,
+    "CORNER": 0.165
+   },
+   "mean_matched": -0.021571990599032115,
+   "p_perm_one_sided": 0.6076784643071386
+  },
+  "peak_decel_min10": {
+   "metric": "peak_decel",
+   "min_n": 10,
+   "residualize": true,
+   "players": 59,
+   "n_per_route": {
+    "OUT": 48,
+    "HITCH": 42,
+    "IN": 51,
+    "CORNER": 31
+   },
+   "matched": {
+    "OUT": -0.228,
+    "HITCH": 0.122,
+    "IN": -0.167,
+    "CORNER": 0.195
+   },
+   "mean_matched": -0.019479125269801313,
+   "p_perm_one_sided": 0.5990801839632074
+  },
+  "speed_lost_min10": {
+   "metric": "speed_lost",
+   "min_n": 10,
+   "residualize": true,
+   "players": 59,
+   "n_per_route": {
+    "OUT": 48,
+    "HITCH": 42,
+    "IN": 51,
+    "CORNER": 31
+   },
+   "matched": {
+    "OUT": -0.124,
+    "HITCH": 0.085,
+    "IN": -0.102,
+    "CORNER": 0.156
+   },
+   "mean_matched": 0.0036703238158242654,
+   "p_perm_one_sided": 0.4783043391321736
+  },
+  "v_entry_min10": {
+   "metric": "v_entry",
+   "min_n": 10,
+   "residualize": true,
+   "players": 59,
+   "n_per_route": {
+    "OUT": 48,
+    "HITCH": 42,
+    "IN": 51,
+    "CORNER": 31
+   },
+   "matched": {
+    "OUT": 0.056,
+    "HITCH": -0.043,
+    "IN": 0.031,
+    "CORNER": -0.035
+   },
+   "mean_matched": 0.0020546640340116783,
+   "p_perm_one_sided": 0.4973005398920216
+  },
+  "speed_retention_nores": {
+   "metric": "speed_retention",
+   "min_n": 5,
+   "residualize": false,
+   "players": 66,
+   "n_per_route": {
+    "OUT": 58,
+    "HITCH": 53,
+    "IN": 60,
+    "CORNER": 45
+   },
+   "matched": {
+    "OUT": -0.04,
+    "HITCH": 0.019,
+    "IN": -0.113,
+    "CORNER": 0.109
+   },
+   "mean_matched": -0.0063876802520745,
+   "p_perm_one_sided": 0.5346930613877224
+  },
+  "peak_decel_nores": {
+   "metric": "peak_decel",
+   "min_n": 5,
+   "residualize": false,
+   "players": 66,
+   "n_per_route": {
+    "OUT": 58,
+    "HITCH": 53,
+    "IN": 60,
+    "CORNER": 45
+   },
+   "matched": {
+    "OUT": -0.119,
+    "HITCH": 0.226,
+    "IN": -0.029,
+    "CORNER": 0.203
+   },
+   "mean_matched": 0.07015747869099613,
+   "p_perm_one_sided": 0.14817036592681462
+  },
+  "speed_lost_nores": {
+   "metric": "speed_lost",
+   "min_n": 5,
+   "residualize": false,
+   "players": 66,
+   "n_per_route": {
+    "OUT": 58,
+    "HITCH": 53,
+    "IN": 60,
+    "CORNER": 45
+   },
+   "matched": {
+    "OUT": -0.011,
+    "HITCH": 0.122,
+    "IN": -0.154,
+    "CORNER": 0.148
+   },
+   "mean_matched": 0.02635453601463336,
+   "p_perm_one_sided": 0.3473305338932214
+  },
+  "v_entry_nores": {
+   "metric": "v_entry",
+   "min_n": 5,
+   "residualize": false,
+   "players": 66,
+   "n_per_route": {
+    "OUT": 58,
+    "HITCH": 53,
+    "IN": 60,
+    "CORNER": 45
+   },
+   "matched": {
+    "OUT": -0.046,
+    "HITCH": 0.07,
+    "IN": 0.098,
+    "CORNER": -0.115
+   },
+   "mean_matched": 0.001977315457355043,
+   "p_perm_one_sided": 0.485502899420116
+  }
+ }
+}

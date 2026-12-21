@@ -1,0 +1,155 @@
+{
+ "seed": 2027,
+ "wr": {
+  "detection_rate_primary_drills": 0.9203539823008849,
+  "attempts": 565,
+  "derived_speed_over_s_median": 1.0023032616639753,
+  "cross_drill_alpha_speed_retention": 0.29740159404942856,
+  "alpha_ci": [
+   -0.0839857469474046,
+   0.5100965182530908
+  ],
+  "alpha_players_all_5_drills": 66,
+  "retest_r": 0.44611710352746253,
+  "retest_pairs": 39
+ },
+ "separation_split_half": {
+  "min_50": {
+   "raw": {
+    "min_plays": 50,
+    "players": 69,
+    "r": 0.8838004785413336,
+    "spearman_brown": 0.938316439144
+   },
+   "adjusted": {
+    "min_plays": 50,
+    "players": 69,
+    "r": 0.7147391496510516,
+    "spearman_brown": 0.8336418396891452
+   }
+  },
+  "min_100": {
+   "raw": {
+    "min_plays": 100,
+    "players": 63,
+    "r": 0.8956089076732268,
+    "spearman_brown": 0.9449300475935679
+   },
+   "adjusted": {
+    "min_plays": 100,
+    "players": 63,
+    "r": 0.7618461349735551,
+    "spearman_brown": 0.8648270922761256
+   }
+  },
+  "min_200": {
+   "raw": {
+    "min_plays": 200,
+    "players": 45,
+    "r": 0.8501551875036664,
+    "spearman_brown": 0.9190095979470172
+   },
+   "adjusted": {
+    "min_plays": 200,
+    "players": 45,
+    "r": 0.6853150619591442,
+    "spearman_brown": 0.8132782735146026
+   }
+  }
+ },
+ "dl": {
+  "detection_rate": {
+   "PASS_RUSH_DRILL": 0.9244444444444444,
+   "FORTY_YARD_DASH": 0.9209039548022598
+  },
+  "v_1s_reliability": {
+   "PASS_RUSH_DRILL": {
+    "players": 91,
+    "icc31": 0.4414619824414132,
+    "two_attempt_mean": 0.6125197720354807
+   },
+   "FORTY_YARD_DASH": {
+    "players": 72,
+    "icc31": 0.7157174242120626,
+    "two_attempt_mean": 0.8343068784077349
+   }
+  },
+  "v_1s_vs_10yd_split": {
+   "PASS_RUSH_DRILL": {
+    "rho_v1s_vs_10yd_split": -0.3360945604801395,
+    "p": 0.0009887478838362452,
+    "n": 93
+   },
+   "FORTY_YARD_DASH": {
+    "rho_v1s_vs_10yd_split": -0.49042510178208987,
+    "p": 8.026844602281463e-07,
+    "n": 91
+   }
+  },
+  "get_off_split_half": {
+   "min_plays": 100,
+   "players": 69,
+   "r": 0.9250708719002645,
+   "spearman_brown": 0.9610772106141879
+  }
+ },
+ "drills": {
+  "tracked_vs_stopwatch": {
+   "FORTY_YARD_DASH": {
+    "rho_tracked_active_time_vs_official": 0.8618360226161774,
+    "n": 418
+   },
+   "THREE_CONE_DRILL": {
+    "rho_tracked_active_time_vs_official": 0.7924874521528315,
+    "n": 149
+   },
+   "SHORT_SHUTTLE": {
+    "rho_tracked_active_time_vs_official": 0.3990021368722172,
+    "n": 159
+   }
+  },
+  "pace_composite_reliability": {
+   "DB": {
+    "drills": 7,
+    "mean_inter_drill_r": 0.09407399620533728,
+    "spearman_brown": 0.42092780759236853
+   },
+   "DL": {
+    "drills": 8,
+    "mean_inter_drill_r": 0.15263666354702468,
+    "spearman_brown": 0.5903402961955936
+   },
+   "OL": {
+    "drills": 7,
+    "mean_inter_drill_r": 0.06299476959527817,
+    "spearman_brown": 0.3200097458997555
+   },
+   "TE": {
+    "drills": 5,
+    "mean_inter_drill_r": 0.00786514580813471,
+    "spearman_brown": 0.03812625482733325
+   },
+   "WR": {
+    "drills": 9,
+    "mean_inter_drill_r": 0.07502355298230683,
+    "spearman_brown": 0.4219577937032292
+   }
+  }
+ },
+ "pressure": {
+  "DL_pressure": {
+   "base_rate": 0.09881552972143014,
+   "min_plays": 200,
+   "players": 42,
+   "r": 0.7352678575081052,
+   "spearman_brown": 0.847440185475424
+  },
+  "OL_pressure_allowed": {
+   "base_rate": 0.08427623878267655,
+   "min_plays": 200,
+   "players": 60,
+   "r": 0.6053913083519321,
+   "spearman_brown": 0.7541978148286062
+  }
+ }
+}
