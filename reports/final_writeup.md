@@ -2,7 +2,7 @@
 
 *A four-rung validity ladder for 10 Hz Combine tracking, tested on three drill families and 510 rookies*
 
-<!-- Every number comes from results/*.json or reports/methodology.md. Notebook link TBD. -->
+<!-- Every number comes from results/*.json or reports/methodology.md. -->
 
 ## 1. The scouting question
 
@@ -185,4 +185,4 @@ reps if a future Combine records them.
 
 ## Appendix
 
-- Public Kaggle notebook: *link to be added*. It rebuilds every figure and result from the competition data.
+- Public Kaggle notebook: [The Validity Ladder: Combine Tracking to NFL](https://www.kaggle.com/code/shivamohajerani/the-validity-ladder-combine-tracking-to-nfl). It rebuilds every figure and result from the competition data.

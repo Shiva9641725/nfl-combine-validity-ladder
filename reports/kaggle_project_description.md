@@ -189,4 +189,4 @@ reps if a future Combine records them.
 
 ## Appendix
 
-- Public Kaggle notebook: *link to be added*. It rebuilds every figure and result from the competition data.
+- Public Kaggle notebook: [The Validity Ladder: Combine Tracking to NFL](https://www.kaggle.com/code/shivamohajerani/the-validity-ladder-combine-tracking-to-nfl). It rebuilds every figure and result from the competition data.
