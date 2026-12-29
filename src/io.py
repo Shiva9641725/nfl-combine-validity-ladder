@@ -51,14 +51,14 @@ def raw_dir() -> Path:
     cfg = _local_config().get("raw_dir")
     if cfg and Path(cfg).exists():
         return Path(cfg)
-    if KAGGLE_INPUT.exists():
-        if (KAGGLE_INPUT / "players.csv").exists():
-            return KAGGLE_INPUT
-        # Kaggle sometimes mounts competition files one folder deeper; find them rather than guess.
-        hits = sorted(Path("/kaggle/input").rglob("players.csv"))
+    if (KAGGLE_INPUT / "players.csv").exists():
+        return KAGGLE_INPUT
+    if KAGGLE_INPUT.parent.exists():
+        # Kaggle's mount point varies (e.g. /kaggle/input/competitions/<name>); find the files rather than guess.
+        hits = sorted(KAGGLE_INPUT.parent.rglob("combine_tracking.csv"))
         if hits:
             return hits[0].parent
-        return KAGGLE_INPUT
+        raise FileNotFoundError("Competition data not found under /kaggle/input. Attach it with Add Input.")
     return PROJECT_ROOT / "data" / "raw"
 
 
