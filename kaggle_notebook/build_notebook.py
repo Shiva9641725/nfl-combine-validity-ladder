@@ -70,9 +70,10 @@ Every number in the writeup is printed here, and a ledger at the end lists them 
 - All analysis code lives in `src/` and `scripts/`. It is written out verbatim below (collapsed cells),
   so this notebook runs exactly the code behind the writeup.
 - Seeds are fixed (2027).
-- The pre-registrations, with the date each was frozen, are in the project's `reports/methodology.md`.
+- The pre-registrations, with the date each was frozen, are in the project's research log.
   Each test section below says what was fixed in advance.
-- Only aggregates are printed. No raw competition rows are reproduced.
+- Only aggregates are printed. The converted data is cached in a temporary folder and is not part of this
+  notebook's output.
 - Runtime: about 3 minutes end to end on a desktop CPU. Allow more on a Kaggle CPU session. The
   longest steps are the CSV → Parquet conversion and the in-game break extraction.
 - Two independent runs from the raw CSVs reproduce every number in `results/*.json` exactly.
@@ -86,6 +87,9 @@ from pathlib import Path
 # Work in /kaggle/working on Kaggle; elsewhere, in the current folder.
 WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path.cwd()
 os.chdir(WORK)
+if WORK == Path("/kaggle/working"):
+    # Cache converted competition data outside the notebook output, so it is never published with it.
+    os.environ["NFL_INTERIM_DIR"] = "/tmp/nfl_interim"
 for d in ["src/features", "src/models", "src/viz", "scripts", "results/figures"]:
     Path(d).mkdir(parents=True, exist_ok=True)
 for pkg in ["src", "src/features", "src/models", "src/viz"]:
@@ -168,7 +172,7 @@ rule) before its outcome association was computed. Nulls are reported as run.
 
 ### 5.1 H-A3: does WR break speed retention carry to separation on the *same* route type?
 
-**Design.** Each receiver is his own control. His drill metric for a route family is correlated with his
+**Design.** Each receiver is their own control. Their drill metric for a route family is correlated with their
 empirical-Bayes-shrunk separation over expected on the matching NFL route. That matched correlation is
 compared with the mismatched pairings, using an exact permutation test over route bijections.
 """)
@@ -257,6 +261,16 @@ rows = [
 ]
 pd.set_option("display.max_colwidth", 120)
 display(pd.DataFrame(rows, columns=["Rung", "Quantity", "Estimate [95% CI]", "n"]))
+""")
+
+code("""
+# Keep only code, aggregated results and PNG figures in the published output.
+for f in Path("results/figures").glob("*.svg"):
+    f.unlink()
+if WORK == Path("/kaggle/working"):
+    data_files = [str(f) for ext in ("*.csv", "*.parquet") for f in WORK.rglob(ext)]
+    assert not data_files, f"competition data found in the output folder: {data_files}"
+print("output files:", sorted(str(f.relative_to(WORK)) for f in Path(WORK, "results").rglob("*") if f.is_file()))
 """)
 
 md("""
