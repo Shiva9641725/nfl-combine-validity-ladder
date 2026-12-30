@@ -1,8 +1,11 @@
-# The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?
+# From Combine Drills to NFL Performance: What Player-Tracking Metrics Tell Us
+
+*Defensive line burst in games correlated with quarterback pressure; Combine tracking did not detectably improve NFL
+predictions.*
 
 An analysis for the [NFL Big Data Bowl 2027](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027).
 
-![Project card: The Validity Ladder](results/figures/card_1120x560.png)
+![Project cover: burst in NFL games went with pressure (+0.38, exploratory); burst in the Combine drill did not detectably show game burst (+0.10)](results/figures/cover.png)
 
 **In one sentence:** we built movement metrics from the NFL Combine's 10 Hz player tracking and tested
 whether each one is run at full effort, is repeatable, agrees with the stopwatch, and predicts
@@ -12,7 +15,7 @@ regular-season NFL play beyond what teams already know.
 
 The Combine now records player tracking as well as stopwatch times: 6,310 drill attempts for the 510
 rookies in this data. Which of those tracking numbers should a scout trust? Each metric has to climb four
-rungs:
+rungs, which we call the **validity ladder**:
 
 1. **Full effort?** Are faster athletes faster in the drill?
 2. **Repeatable?** Does the same player get the same number twice?
@@ -28,16 +31,24 @@ rungs:
 | WR route breaks | Drill speed barely tracks the 40 (ρ = −0.09, n = 97), so the drills look self-paced. Tracking showed no link to NFL separation on the same route (ρ = −0.06, 95% CI −0.19 to 0.08, n = 70). |
 | DL first-step burst | Repeatable (0.61 in the pass-rush drill, 0.83 in the 40) and agrees with the 10-yard split. No detectable link to NFL get-off (+8 ms per SD, 95% CI −23 to +39, n = 65). |
 | DL/OL drill pace | Agrees with the 3-cone and shuttle (DL ρ = −0.66, OL ρ = −0.36). No detectable link to NFL pressure (DL n = 51, OL n = 53). |
+| Follow-up: three kinds of pressure | DL drill pace also showed no detectable link to time to pressure, quick pressure or unblocked pressure (corrected p = 0.76 for each, n = 51; exploratory). |
 | Follow-up: DL burst in NFL games | A stable trait (split-half r = 0.76) that goes with pressure (ρ = +0.38, 95% CI +0.12 to +0.59, n = 65; exploratory). Combine drill burst showed no detectable link to it (ρ = +0.10, 95% CI −0.11 to +0.30, n = 76). |
-
-**Practical use:** a checklist for judging any new tracking metric, and a rough agility estimate for linemen
-who skip the 3-cone and shuttle.
 
 **Limits:** each NFL test has only 51 to 76 players, so we can say that no large, dependable effect
 showed up, not that the effect is zero. The test of WR movement in games is inconclusive because its positive control failed. The ladder
-framing came after the individual tests, which were pre-registered. The game-burst follow-up was added after
+framing came after the individual tests, which were pre-registered. The game-burst and three-pressure follow-ups were added after
 the original results were known. All results are associations, not causal
 effects.
+
+## Practical applications
+
+When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to
+tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking
+should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely
+reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL
+separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game
+performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
+player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
 
 Read the full report in [reports/final_writeup.md](reports/final_writeup.md).
 
@@ -73,6 +84,8 @@ python scripts/run_h_c3.py
 python scripts/build_lineman_game.py
 python scripts/run_h_d1.py
 python scripts/run_h_d1_diagnostics.py
+python scripts/run_h_e1.py
+python scripts/run_h_e1_diagnostics.py
 python scripts/make_figures.py
 ```
 
