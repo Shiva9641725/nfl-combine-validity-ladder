@@ -28,13 +28,15 @@ rungs:
 | WR route breaks | Drill speed barely tracks the 40 (ρ = −0.09, n = 97), so the drills look self-paced. Tracking showed no link to NFL separation on the same route (ρ = −0.06, 95% CI −0.19 to 0.08, n = 70). |
 | DL first-step burst | Repeatable (0.61 in the pass-rush drill, 0.83 in the 40) and agrees with the 10-yard split. No detectable link to NFL get-off (+8 ms per SD, 95% CI −23 to +39, n = 65). |
 | DL/OL drill pace | Agrees with the 3-cone and shuttle (DL ρ = −0.66, OL ρ = −0.36). No detectable link to NFL pressure (DL n = 51, OL n = 53). |
+| Follow-up: DL burst in NFL games | A stable trait (split-half r = 0.76) that goes with pressure (ρ = +0.38, 95% CI +0.12 to +0.59, n = 65; exploratory). Combine drill burst showed no detectable link to it (ρ = +0.10, 95% CI −0.11 to +0.30, n = 76). |
 
 **Practical use:** a checklist for judging any new tracking metric, and a rough agility estimate for linemen
 who skip the 3-cone and shuttle.
 
-**Limits:** each NFL test has only 50 to 70 players, so we can say that no large, dependable effect
+**Limits:** each NFL test has only 51 to 76 players, so we can say that no large, dependable effect
 showed up, not that the effect is zero. The test of WR movement in games is inconclusive because its positive control failed. The ladder
-framing came after the individual tests, which were pre-registered. All results are associations, not causal
+framing came after the individual tests, which were pre-registered. The game-burst follow-up was added after
+the original results were known. All results are associations, not causal
 effects.
 
 Read the full report in [reports/final_writeup.md](reports/final_writeup.md).
@@ -43,7 +45,7 @@ Read the full report in [reports/final_writeup.md](reports/final_writeup.md).
 
 | Path | Contents |
 |---|---|
-| `src/features/` | Tracking metrics: smoothing, Brake–Turn–Go route breaks, first-step burst, drill pace |
+| `src/features/` | Tracking metrics: smoothing, Brake–Turn–Go route breaks, first-step burst, drill pace, linemen's movement in games |
 | `src/models/`, `src/viz/`, `src/io.py` | Matched-route tests, figures, data loading |
 | `scripts/` | Runnable steps of the analysis |
 | `kaggle_notebook/` | Self-contained Kaggle notebook and the script that generates it |
@@ -68,6 +70,9 @@ python scripts/run_h_a2.py
 python scripts/run_h_b1.py
 python scripts/run_direction_c.py
 python scripts/run_h_c3.py
+python scripts/build_lineman_game.py
+python scripts/run_h_d1.py
+python scripts/run_h_d1_diagnostics.py
 python scripts/make_figures.py
 ```
 
