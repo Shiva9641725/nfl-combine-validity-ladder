@@ -13,9 +13,9 @@ We built tracking metrics for three drill families: wide receiver route breaks, 
 
 We call this the **validity ladder**. Figure 1 shows where each drill family stops.
 
-![Drill families against four rungs. WR route drills fail 1, 2 and 4. DL burst fails only 4. Big-man drill pace is partial on 2, fails 4.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2Fcc21bf983ae6e4d91174b5714242cdeb%2Ffig01_validity_ladder.png?generation=1798566833773190&alt=media)
+![Drill families against four rungs. WR route drills fail 1, 2 and 4. DL burst fails only 4. Big-man drill pace is partial on 2, fails 4.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F8065100faed171b2b908a32e8f65bfbf%2Ffig01_validity_ladder.png?generation=1798663611981929&alt=media)
 
-*Figure 1. No Combine tracking signal climbed all four rungs.*
+*Figure 1. No Combine tracking metric climbed all four rungs, so none improved predictions of future regular-season NFL game performance.*
 
 ## 2. What we measured
 
@@ -80,7 +80,7 @@ Receivers' top speed in route drills barely tracked the 40 (ρ = −0.09, n = 97
 
 **Players who skipped agility testing moved like those who tested** (standardized difference +0.05, interval −0.13 to 0.23). So drill pace can give a rough agility estimate for linemen, most usefully for the 18 DL and 21 OL who also have no 40.
 
-### 4.3 No Combine metric added detectable NFL signal
+### 4.3 No Combine metric improved predictions of future regular-season NFL game performance
 
 ![Seven Combine-to-NFL effects, all intervals crossing zero. Reference: drill pace with agility times, +0.35.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F79c8b516781b9bfa3b56ac0c84b7df89%2Ffig05_combine_to_nfl_effects.png?generation=1798566894332263&alt=media)
 

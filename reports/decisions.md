@@ -2,6 +2,7 @@
 
 | Date | Decision | Why | Revisit if |
 |---|---|---|---|
+| 2026-12-30 | **The word "signal" was removed from the title, subtitle, Figure 1, section 4.3 heading, card image and notebook.** New title: "The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?" No result changed. | "Signal" was not clear to readers. The text now names the outcome: future regular-season NFL game performance. |
 | 2026-12-30 | **Writeup rewritten in a plainer style** (user's example): short sentences, finding first, then the statistic. No result or figure changed. Kaggle draft updated, not submitted. | Easier for coaches and scouts to follow. | - |
 | 2026-12-30 | **H-D1 added to the writeup and notebook** (user approved): new section 4.4, Figure 6, a line for teams, and a limitation saying it was added after the other results were known. Other text trimmed; 1,997 words incl. image descriptions. | Game burst goes with pressure, but the Combine drill does not find it. | The link fails to replicate on the 2026 class. |
 | 2026-12-30 | **H-D1 run at the user's request: lineman movement transfer, null** (DL drill burst vs game burst rho +0.10, n = 76). Exploratory: DL game burst relates to pressure (rho +0.38). | Lineman game tracking was unused. | User decides whether it goes into the writeup and notebook. |

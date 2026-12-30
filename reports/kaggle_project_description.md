@@ -22,7 +22,8 @@ We call this the **validity ladder**. Figure 1 shows where each drill family sto
 
 <!-- alt text: Drill families against four rungs. WR route drills fail 1, 2 and 4. DL burst fails only 4. Big-man drill pace is partial on 2, fails 4. -->
 
-*Figure 1. No Combine tracking signal climbed all four rungs.*
+*Figure 1. No Combine tracking metric climbed all four rungs, so none improved predictions of future
+regular-season NFL game performance.*
 
 ## 2. What we measured
 
@@ -115,7 +116,7 @@ times once the 40 and weight were known (ΔR² = 0.000).
 0.23). So drill pace can give a rough agility estimate for linemen, most usefully for the 18 DL and 21 OL who also have
 no 40.
 
-### 4.3 No Combine metric added detectable NFL signal
+### 4.3 No Combine metric improved predictions of future regular-season NFL game performance
 
 **[INSERT IMAGE HERE: fig05_combine_to_nfl_effects.png]**
 

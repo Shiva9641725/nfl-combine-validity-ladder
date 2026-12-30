@@ -1,4 +1,4 @@
-# The Validity Ladder: Which Combine Tracking Signals Carry to the NFL?
+# The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?
 
 *A four-rung validity ladder for 10 Hz Combine tracking, tested on three drill families and 510 rookies*
 
@@ -26,7 +26,8 @@ We call this the **validity ladder**. Figure 1 shows where each drill family sto
 
 ![Validity ladder: a 3-by-4 grid of drill families against the four rungs. WR route drills fail rungs 1 and 2, rung 3 was not reached, and they fail rung 4. DL burst passes rungs 1 to 3 and fails rung 4. Big-man drill pace passes rungs 1 and 3, is partial on rung 2 (DL only) and fails rung 4. Each cell shows the deciding statistic.](../results/figures/fig01_validity_ladder.png)
 
-*Figure 1. No Combine tracking signal climbed all four rungs.*
+*Figure 1. No Combine tracking metric climbed all four rungs, so none improved predictions of future
+regular-season NFL game performance.*
 
 ## 2. What we measured
 
@@ -113,7 +114,7 @@ times once the 40 and weight were known (ΔR² = 0.000).
 0.23). So drill pace can give a rough agility estimate for linemen, most usefully for the 18 DL and 21 OL who also have
 no 40.
 
-### 4.3 No Combine metric added detectable NFL signal
+### 4.3 No Combine metric improved predictions of future regular-season NFL game performance
 
 ![Forest plot of seven standardized Combine-to-NFL effects with 95% intervals, all crossing zero (point estimates between −0.12 and +0.05). Reference row: drill pace with agility times, +0.35 [+0.22, +0.47].](../results/figures/fig05_combine_to_nfl_effects.png)
 
