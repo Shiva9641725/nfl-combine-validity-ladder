@@ -1,4 +1,4 @@
-# The Validity Ladder: Which Combine Tracking Signals Carry to the NFL?
+# The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?
 
 An analysis for the [NFL Big Data Bowl 2027](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027).
 
