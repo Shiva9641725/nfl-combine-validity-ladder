@@ -21,7 +21,7 @@ def main() -> None:
         {k: {"rho": v[0], "ci": list(v[1]), "n": v[2]} for k, v in st.items()}, indent=1))
     rung1 = {"wr": st["wr_route_vmax"][0], "dl_prd": st["prd_vmax_DL"][0], "dl": st["pace_DL"][0], "ol": st["pace_OL"][0]}
     for p in (F.fig_validity_ladder(rung1), F.fig_break_anatomy(), F.fig_full_effort(st),
-              F.fig_agility_agreement(), F.fig_nfl_links()):
+              F.fig_agility_agreement(), F.fig_nfl_links(), F.fig_dl_game_burst()):
         print("saved", p.relative_to(ROOT))
 
 
