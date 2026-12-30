@@ -1,0 +1,1083 @@
+{
+ "status": "exploratory follow-up (methodology.md section 7)",
+ "rushes": 27354,
+ "events": {
+  "original": 2703,
+  "time": 2703,
+  "quick": 804,
+  "unblocked": 243
+ },
+ "pace": {
+  "original": {
+   "players": 65,
+   "events_per_player_median": 20.0,
+   "players_zero_events": 0,
+   "shrinkage": {
+    "tau_pp": 3.1279791936,
+    "variance_floor_hit": false,
+    "weight_median": 0.7490707506,
+    "weight_min": 0.5214130181,
+    "weight_max": 0.929055884
+   },
+   "primary": {
+    "x": "pace_c",
+    "n": 51,
+    "beta_per_sd": 0.1171778174,
+    "ci": [
+     -0.5286075247,
+     0.7629631596
+    ],
+    "unit": "percentage points",
+    "beta_std": 0.0527608107,
+    "p_one_sided": 0.361056714,
+    "leverage_1_players": 0,
+    "p_holm_registered": 0.722113428
+   },
+   "r2": {
+    "in_sample_base": 0.2203474227,
+    "in_sample_plus": 0.2218728756,
+    "adj_base": 0.1140311622,
+    "adj_plus": 0.0952010181
+   },
+   "loco": {
+    "n": 51,
+    "oos_r2_base": -0.0503451695,
+    "oos_r2_plus": -0.0747414954,
+    "delta": -0.0243963259
+   },
+   "sensitivity": {
+    "no_forty": {
+     "x": "pace_c",
+     "n": 65,
+     "beta_per_sd": 0.3155527161,
+     "ci": [
+      -0.2238607171,
+      0.8549661494
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.148216937,
+     "p_one_sided": 0.125780956,
+     "leverage_1_players": 0
+    },
+    "min_200": {
+     "x": "pace_c",
+     "n": 31,
+     "beta_per_sd": -0.1438663155,
+     "ci": [
+      -1.6008770925,
+      1.3131444614
+     ],
+     "unit": "percentage points",
+     "beta_std": -0.0637445798,
+     "p_one_sided": 0.5767273718,
+     "leverage_1_players": 1
+    },
+    "raw": {
+     "x": "pace_c",
+     "n": 51,
+     "beta_per_sd": 0.2146365987,
+     "ci": [
+      -0.6369560455,
+      1.066229243
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.073280782,
+     "p_one_sided": 0.310655894,
+     "leverage_1_players": 0
+    },
+    "cod_decel": {
+     "x": "cod_decel_c",
+     "n": 51,
+     "beta_per_sd": -0.144390986,
+     "ci": [
+      -1.0165699957,
+      0.7277880236
+     ],
+     "unit": "percentage points",
+     "beta_std": -0.0650138879,
+     "p_one_sided": 0.6272111449,
+     "leverage_1_players": 0
+    },
+    "agility_time": {
+     "x": "agility",
+     "n": 26,
+     "beta_per_sd": -0.1580393704,
+     "ci": [
+      -2.286345209,
+      1.9702664682
+     ],
+     "unit": "percentage points",
+     "beta_std": -0.0681165199,
+     "p_one_sided": 0.4421426684,
+     "leverage_1_players": 0
+    }
+   },
+   "groups": {
+    "EDGE": {
+     "players": 33,
+     "model": {
+      "x": "pace_c",
+      "n": 24,
+      "beta_per_sd": 0.4244853639,
+      "ci": [
+       -1.107939375,
+       1.9569101028
+      ],
+      "unit": "percentage points",
+      "beta_std": 0.1537784426,
+      "p_one_sided": 0.2935942429,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 33,
+      "rho": 0.1761363636,
+      "ci": [
+       -0.1337173074,
+       0.4249837629
+      ],
+      "p_one_sided": 0.1634182313
+     },
+     "loco": {
+      "n": 24,
+      "oos_r2_base": -0.9322616511,
+      "oos_r2_plus": -1.0048115994,
+      "delta": -0.0725499483
+     }
+    },
+    "interior": {
+     "players": 32,
+     "model": {
+      "x": "pace_c",
+      "n": 27,
+      "beta_per_sd": 0.0587680449,
+      "ci": [
+       -0.76945307,
+       0.8869891599
+      ],
+      "unit": "percentage points",
+      "beta_std": 0.0364574561,
+      "p_one_sided": 0.444696205,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 32,
+      "rho": 0.2906891496,
+      "ci": [
+       -0.0298196559,
+       0.5492875069
+      ],
+      "p_one_sided": 0.0532599097
+     },
+     "loco": {
+      "n": 27,
+      "oos_r2_base": -0.0085116895,
+      "oos_r2_plus": -0.0345944836,
+      "delta": -0.0260827941
+     }
+    }
+   },
+   "split_half": {
+    "min_200_rushes": {
+     "min_plays": 200,
+     "players": 42,
+     "r": 0.7352678575,
+     "spearman_brown": 0.8474401855
+    }
+   }
+  },
+  "time": {
+   "players": 65,
+   "events_per_player_median": 20.0,
+   "players_zero_events": 0,
+   "shrinkage": {
+    "slope_shrunk_on_raw": 0.4067572149
+   },
+   "primary": {
+    "x": "pace_c",
+    "n": 51,
+    "beta_per_sd": -0.0150822795,
+    "ci": [
+     -0.0763006752,
+     0.0461361161
+    ],
+    "unit": "seconds",
+    "beta_std": -0.0995827186,
+    "p_one_sided": 0.3145928739,
+    "leverage_1_players": 0,
+    "p_holm_3": 0.7586594805,
+    "p_holm_5": 1.0
+   },
+   "r2": {
+    "in_sample_base": 0.2342964982,
+    "in_sample_plus": 0.2397308009,
+    "adj_base": 0.1298823844,
+    "adj_plus": 0.1159660476
+   },
+   "loco": {
+    "n": 51,
+    "oos_r2_base": 0.118624876,
+    "oos_r2_plus": 0.1246546823,
+    "delta": 0.0060298063
+   },
+   "sensitivity": {
+    "no_forty": {
+     "x": "pace_c",
+     "n": 65,
+     "beta_per_sd": -0.0224510824,
+     "ci": [
+      -0.0738318769,
+      0.0289297121
+     ],
+     "unit": "seconds",
+     "beta_std": -0.1532298558,
+     "p_one_sided": 0.1958839752,
+     "leverage_1_players": 0
+    },
+    "min_200": {
+     "x": "pace_c",
+     "n": 31,
+     "beta_per_sd": -0.0679551912,
+     "ci": [
+      -0.2334815835,
+      0.097571201
+     ],
+     "unit": "seconds",
+     "beta_std": -0.3694384652,
+     "p_one_sided": 0.2105127304,
+     "leverage_1_players": 1
+    },
+    "raw": {
+     "x": "pace_c",
+     "n": 51,
+     "beta_per_sd": -0.0155466331,
+     "ci": [
+      -0.1657768535,
+      0.1346835873
+     ],
+     "unit": "seconds",
+     "beta_std": -0.0469267391,
+     "p_one_sided": 0.419634877,
+     "leverage_1_players": 0
+    },
+    "cod_decel": {
+     "x": "cod_decel_c",
+     "n": 51,
+     "beta_per_sd": -0.0313541053,
+     "ci": [
+      -0.089565901,
+      0.0268576905
+     ],
+     "unit": "seconds",
+     "beta_std": -0.2070195713,
+     "p_one_sided": 0.1455576561,
+     "leverage_1_players": 0
+    },
+    "agility_time": {
+     "x": "agility",
+     "n": 26,
+     "beta_per_sd": -0.030583423,
+     "ci": [
+      -0.172550794,
+      0.1113839479
+     ],
+     "unit": "seconds",
+     "beta_std": -0.2011259623,
+     "p_one_sided": 0.663570205,
+     "leverage_1_players": 0
+    },
+    "min_10_pressures": {
+     "x": "pace_c",
+     "n": 39,
+     "beta_per_sd": -0.0497184388,
+     "ci": [
+      -0.154179742,
+      0.0547428643
+     ],
+     "unit": "seconds",
+     "beta_std": -0.27418559,
+     "p_one_sided": 0.1754496427,
+     "leverage_1_players": 0
+    }
+   },
+   "groups": {
+    "EDGE": {
+     "players": 33,
+     "model": {
+      "x": "pace_c",
+      "n": 24,
+      "beta_per_sd": -0.0566640179,
+      "ci": [
+       -0.1609834883,
+       0.0476554526
+      ],
+      "unit": "seconds",
+      "beta_std": -0.3518301382,
+      "p_one_sided": 0.1435264807,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 33,
+      "rho": -0.2072192513,
+      "ci": [
+       -0.481043712,
+       0.1125827317
+      ],
+      "p_one_sided": 0.1236162673
+     },
+     "loco": {
+      "n": 24,
+      "oos_r2_base": -0.7069347942,
+      "oos_r2_plus": -0.6706328803,
+      "delta": 0.0363019139
+     }
+    },
+    "interior": {
+     "players": 32,
+     "model": {
+      "x": "pace_c",
+      "n": 27,
+      "beta_per_sd": -0.0035484101,
+      "ci": [
+       -0.0824411077,
+       0.0753442876
+      ],
+      "unit": "seconds",
+      "beta_std": -0.024390612,
+      "p_one_sided": 0.4648768917,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 32,
+      "rho": -0.0340909091,
+      "ci": [
+       -0.3877639389,
+       0.3184940826
+      ],
+      "p_one_sided": 0.4265249834
+     },
+     "loco": {
+      "n": 27,
+      "oos_r2_base": -0.9392941207,
+      "oos_r2_plus": -0.9489501612,
+      "delta": -0.0096560404
+     }
+    }
+   },
+   "split_half": {
+    "min_20_pressures": {
+     "min_plays": 20,
+     "players": 33,
+     "r": 0.3390305279,
+     "spearman_brown": 0.5063820739
+    }
+   }
+  },
+  "quick": {
+   "players": 65,
+   "events_per_player_median": 5.0,
+   "players_zero_events": 5,
+   "shrinkage": {
+    "tau_pp": 1.4977122689,
+    "variance_floor_hit": false,
+    "weight_median": 0.6773605223,
+    "weight_min": 0.4338181715,
+    "weight_max": 0.9020561256
+   },
+   "primary": {
+    "x": "pace_c",
+    "n": 51,
+    "beta_per_sd": 0.1024415934,
+    "ci": [
+     -0.1992890871,
+     0.4041722739
+    ],
+    "unit": "percentage points",
+    "beta_std": 0.0953758391,
+    "p_one_sided": 0.2528864935,
+    "leverage_1_players": 0,
+    "p_holm_3": 0.7586594805,
+    "p_holm_5": 1.0
+   },
+   "r2": {
+    "in_sample_base": 0.1890699615,
+    "in_sample_plus": 0.1940548175,
+    "adj_base": 0.0784885927,
+    "adj_plus": 0.0628544389
+   },
+   "loco": {
+    "n": 51,
+    "oos_r2_base": -0.079382285,
+    "oos_r2_plus": -0.1058407442,
+    "delta": -0.0264584592
+   },
+   "sensitivity": {
+    "no_forty": {
+     "x": "pace_c",
+     "n": 65,
+     "beta_per_sd": 0.0730237858,
+     "ci": [
+      -0.1742246984,
+      0.3202722699
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.0693014751,
+     "p_one_sided": 0.2813394568,
+     "leverage_1_players": 0
+    },
+    "min_200": {
+     "x": "pace_c",
+     "n": 31,
+     "beta_per_sd": 0.0363228387,
+     "ci": [
+      -0.7207699846,
+      0.7934156621
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.0307362865,
+     "p_one_sided": 0.4625416044,
+     "leverage_1_players": 1
+    },
+    "raw": {
+     "x": "pace_c",
+     "n": 51,
+     "beta_per_sd": 0.1911935055,
+     "ci": [
+      -0.268040803,
+      0.6504278141
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.1271321081,
+     "p_one_sided": 0.2072518182,
+     "leverage_1_players": 0
+    },
+    "cod_decel": {
+     "x": "cod_decel_c",
+     "n": 51,
+     "beta_per_sd": -0.1653916704,
+     "ci": [
+      -0.6149627535,
+      0.2841794126
+     ],
+     "unit": "percentage points",
+     "beta_std": -0.1539840296,
+     "p_one_sided": 0.7645595892,
+     "leverage_1_players": 0
+    },
+    "agility_time": {
+     "x": "agility",
+     "n": 26,
+     "beta_per_sd": -0.0644308678,
+     "ci": [
+      -1.2628104142,
+      1.1339486785
+     ],
+     "unit": "percentage points",
+     "beta_std": -0.0621531406,
+     "p_one_sided": 0.4580381545,
+     "leverage_1_players": 0
+    }
+   },
+   "groups": {
+    "EDGE": {
+     "players": 33,
+     "model": {
+      "x": "pace_c",
+      "n": 24,
+      "beta_per_sd": 0.2951229573,
+      "ci": [
+       -0.6482056706,
+       1.2384515853
+      ],
+      "unit": "percentage points",
+      "beta_std": 0.2126034116,
+      "p_one_sided": 0.269878622,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 33,
+      "rho": 0.0447860963,
+      "ci": [
+       -0.2624255455,
+       0.3704231194
+      ],
+      "p_one_sided": 0.402268222
+     },
+     "loco": {
+      "n": 24,
+      "oos_r2_base": -1.4663848691,
+      "oos_r2_plus": -1.5097727681,
+      "delta": -0.043387899
+     }
+    },
+    "interior": {
+     "players": 32,
+     "model": {
+      "x": "pace_c",
+      "n": 27,
+      "beta_per_sd": 0.0773351982,
+      "ci": [
+       -0.2446459566,
+       0.399316353
+      ],
+      "unit": "percentage points",
+      "beta_std": 0.1142840151,
+      "p_one_sided": 0.3189078907,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 32,
+      "rho": 0.1777859238,
+      "ci": [
+       -0.1796142146,
+       0.507549474
+      ],
+      "p_one_sided": 0.1651572817
+     },
+     "loco": {
+      "n": 27,
+      "oos_r2_base": -0.056087054,
+      "oos_r2_plus": -0.1837108065,
+      "delta": -0.1276237524
+     }
+    }
+   },
+   "split_half": {
+    "min_200_rushes": {
+     "min_plays": 200,
+     "players": 42,
+     "r": 0.7193437459,
+     "spearman_brown": 0.8367654782
+    }
+   }
+  },
+  "unblocked": {
+   "players": 65,
+   "events_per_player_median": 1.0,
+   "players_zero_events": 21,
+   "shrinkage": {
+    "tau_pp": 0.4057251809,
+    "variance_floor_hit": false,
+    "weight_median": 0.3322304918,
+    "weight_min": 0.153673889,
+    "weight_max": 0.6857878488
+   },
+   "primary": {
+    "x": "pace_c",
+    "n": 51,
+    "beta_per_sd": 0.0338290857,
+    "ci": [
+     -0.0797064625,
+     0.147364634
+    ],
+    "unit": "percentage points",
+    "beta_std": 0.0872185305,
+    "p_one_sided": 0.2796130315,
+    "leverage_1_players": 0,
+    "p_holm_3": 0.7586594805,
+    "p_holm_5": 1.0
+   },
+   "r2": {
+    "in_sample_base": 0.595003625,
+    "in_sample_plus": 0.5991722555,
+    "adj_base": 0.5397768466,
+    "adj_plus": 0.5339212274
+   },
+   "loco": {
+    "n": 51,
+    "oos_r2_base": 0.5465686691,
+    "oos_r2_plus": 0.5400926616,
+    "delta": -0.0064760074
+   },
+   "sensitivity": {
+    "no_forty": {
+     "x": "pace_c",
+     "n": 65,
+     "beta_per_sd": 0.0339994104,
+     "ci": [
+      -0.0590250527,
+      0.1270238735
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.089732844,
+     "p_one_sided": 0.2368891376,
+     "leverage_1_players": 0
+    },
+    "min_200": {
+     "x": "pace_c",
+     "n": 31,
+     "beta_per_sd": 0.0507982554,
+     "ci": [
+      -0.1224978321,
+      0.224094343
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.1811038558,
+     "p_one_sided": 0.2828066524,
+     "leverage_1_players": 1
+    },
+    "raw": {
+     "x": "pace_c",
+     "n": 51,
+     "beta_per_sd": 0.1086945535,
+     "ci": [
+      -0.0812269793,
+      0.2986160863
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.2366890979,
+     "p_one_sided": 0.1309922909,
+     "leverage_1_players": 0
+    },
+    "cod_decel": {
+     "x": "cod_decel_c",
+     "n": 51,
+     "beta_per_sd": -0.0712978942,
+     "ci": [
+      -0.1588479474,
+      0.016252159
+     ],
+     "unit": "percentage points",
+     "beta_std": -0.1838210354,
+     "p_one_sided": 0.944770163,
+     "leverage_1_players": 0
+    },
+    "agility_time": {
+     "x": "agility",
+     "n": 26,
+     "beta_per_sd": 0.0712177974,
+     "ci": [
+      -0.1570515215,
+      0.2994871163
+     ],
+     "unit": "percentage points",
+     "beta_std": 0.182858357,
+     "p_one_sided": 0.7295622544,
+     "leverage_1_players": 0
+    }
+   },
+   "groups": {
+    "EDGE": {
+     "players": 33,
+     "model": {
+      "x": "pace_c",
+      "n": 24,
+      "beta_per_sd": 0.0350935997,
+      "ci": [
+       -0.1546451898,
+       0.2248323892
+      ],
+      "unit": "percentage points",
+      "beta_std": 0.1348305762,
+      "p_one_sided": 0.3584855095,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 33,
+      "rho": 0.2496657754,
+      "ci": [
+       -0.0981286743,
+       0.5668411201
+      ],
+      "p_one_sided": 0.0805735661
+     },
+     "loco": {
+      "n": 24,
+      "oos_r2_base": -0.1965457948,
+      "oos_r2_plus": -0.2330169807,
+      "delta": -0.0364711859
+     }
+    },
+    "interior": {
+     "players": 32,
+     "model": {
+      "x": "pace_c",
+      "n": 27,
+      "beta_per_sd": 0.0193133911,
+      "ci": [
+       -0.0843090087,
+       0.122935791
+      ],
+      "unit": "percentage points",
+      "beta_std": 0.1423631237,
+      "p_one_sided": 0.3574427008,
+      "leverage_1_players": 0
+     },
+     "rho": {
+      "x": "pace_c",
+      "y": "poe",
+      "n": 32,
+      "rho": -0.0439882698,
+      "ci": [
+       -0.442356405,
+       0.3622355663
+      ],
+      "p_one_sided": 0.5944668411
+     },
+     "loco": {
+      "n": 27,
+      "oos_r2_base": -0.13870994,
+      "oos_r2_plus": -0.3955449122,
+      "delta": -0.2568349722
+     }
+    }
+   },
+   "split_half": {
+    "min_200_rushes": {
+     "min_plays": 200,
+     "players": 42,
+     "r": 0.5804935682,
+     "spearman_brown": 0.7345725157
+    }
+   }
+  }
+ },
+ "game_burst": {
+  "original": {
+   "rho": {
+    "x": "game_burst",
+    "y": "poe",
+    "n": 65,
+    "rho": 0.3795454545,
+    "ci": [
+     0.1196738544,
+     0.5940655544
+    ],
+    "p_one_sided": 0.0009098203
+   },
+   "partial": {
+    "n": 65,
+    "controls": [
+     "weight_z",
+     "edge_share",
+     "log_pick"
+    ],
+    "rho": 0.4736553538,
+    "ci": [
+     0.2548231228,
+     0.6492440335
+    ],
+    "p_two_sided": 0.0001009219
+   },
+   "groups": {
+    "EDGE": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 33,
+     "rho": 0.515040107,
+     "ci": [
+      0.1890890193,
+      0.7518525273
+     ],
+     "p_one_sided": 0.0010809386
+    },
+    "interior": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 32,
+     "rho": 0.4677419355,
+     "ci": [
+      0.1299992483,
+      0.7301096384
+     ],
+     "p_one_sided": 0.0034724164
+    }
+   },
+   "split_games": {
+    "burst_odd_outcome_even": {
+     "x": "b_1",
+     "y": "h_0",
+     "n": 60,
+     "rho": 0.4634620728,
+     "ci": [
+      0.2405898735,
+      0.6484253591
+     ],
+     "p_one_sided": 9.603e-05
+    },
+    "burst_even_outcome_odd": {
+     "x": "b_0",
+     "y": "h_1",
+     "n": 60,
+     "rho": 0.2269519311,
+     "ci": [
+      -0.0541970865,
+      0.4790850673
+     ],
+     "p_one_sided": 0.0405956385
+    }
+   }
+  },
+  "time": {
+   "rho": {
+    "x": "game_burst",
+    "y": "poe",
+    "n": 65,
+    "rho": -0.2439248252,
+    "ci": [
+     -0.4619076966,
+     0.0007536314
+    ],
+    "p_one_sided": 0.025108308,
+    "q_bh_3": 0.0388229781
+   },
+   "partial": {
+    "n": 65,
+    "controls": [
+     "weight_z",
+     "edge_share",
+     "log_pick"
+    ],
+    "rho": -0.233394845,
+    "ci": [
+     -0.4703821215,
+     0.002263253
+    ],
+    "p_two_sided": 0.0679020173
+   },
+   "groups": {
+    "EDGE": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 33,
+     "rho": -0.2212566845,
+     "ci": [
+      -0.5798839889,
+      0.1789319415
+     ],
+     "p_one_sided": 0.1079655402
+    },
+    "interior": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 32,
+     "rho": -0.2324046921,
+     "ci": [
+      -0.5444664349,
+      0.1251144688
+     ],
+     "p_one_sided": 0.1002752597
+    }
+   },
+   "split_games": {
+    "burst_odd_outcome_even": {
+     "x": "b_1",
+     "y": "h_0",
+     "n": 60,
+     "rho": -0.28291192,
+     "ci": [
+      -0.5235319723,
+      -0.0068702389
+     ],
+     "p_one_sided": 0.014251683
+    },
+    "burst_even_outcome_odd": {
+     "x": "b_0",
+     "y": "h_1",
+     "n": 60,
+     "rho": -0.2596276744,
+     "ci": [
+      -0.4953008513,
+      0.0009790288
+     ],
+     "p_one_sided": 0.0225747889
+    }
+   }
+  },
+  "quick": {
+   "rho": {
+    "x": "game_burst",
+    "y": "poe",
+    "n": 65,
+    "rho": 0.2423513986,
+    "ci": [
+     -0.0124247583,
+     0.4641814581
+    ],
+    "p_one_sided": 0.0258819854,
+    "q_bh_3": 0.0388229781
+   },
+   "partial": {
+    "n": 65,
+    "controls": [
+     "weight_z",
+     "edge_share",
+     "log_pick"
+    ],
+    "rho": 0.3435866028,
+    "ci": [
+     0.1026384541,
+     0.5484855621
+    ],
+    "p_two_sided": 0.0062546822
+   },
+   "groups": {
+    "EDGE": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 33,
+     "rho": 0.5421122995,
+     "ci": [
+      0.234629643,
+      0.7522709713
+     ],
+     "p_one_sided": 0.0005594171
+    },
+    "interior": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 32,
+     "rho": 0.0656158358,
+     "ci": [
+      -0.2826693965,
+      0.415204804
+     ],
+     "p_one_sided": 0.3606221165
+    }
+   },
+   "split_games": {
+    "burst_odd_outcome_even": {
+     "x": "b_1",
+     "y": "h_0",
+     "n": 60,
+     "rho": 0.3465407058,
+     "ci": [
+      0.1053555974,
+      0.5602132873
+     ],
+     "p_one_sided": 0.0033395698
+    },
+    "burst_even_outcome_odd": {
+     "x": "b_0",
+     "y": "h_1",
+     "n": 60,
+     "rho": 0.2867780881,
+     "ci": [
+      0.0198049631,
+      0.5247731722
+     ],
+     "p_one_sided": 0.0131574225
+    }
+   }
+  },
+  "unblocked": {
+   "rho": {
+    "x": "game_burst",
+    "y": "poe",
+    "n": 65,
+    "rho": -0.293006993,
+    "ci": [
+     -0.5256514496,
+     -0.0426281811
+    ],
+    "p_one_sided": 0.9910747653,
+    "q_bh_3": 0.9910747653
+   },
+   "partial": {
+    "n": 65,
+    "controls": [
+     "weight_z",
+     "edge_share",
+     "log_pick"
+    ],
+    "rho": 0.1364722146,
+    "ci": [
+     -0.1177879675,
+     0.3480865844
+    ],
+    "p_two_sided": 0.2902047202
+   },
+   "groups": {
+    "EDGE": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 33,
+     "rho": 0.1818181818,
+     "ci": [
+      -0.185174941,
+      0.5006117244
+     ],
+     "p_one_sided": 0.1556099851
+    },
+    "interior": {
+     "x": "game_burst",
+     "y": "poe",
+     "n": 32,
+     "rho": -0.1587243402,
+     "ci": [
+      -0.5145289649,
+      0.2169393233
+     ],
+     "p_one_sided": 0.8072143753
+    }
+   },
+   "split_games": {
+    "burst_odd_outcome_even": {
+     "x": "b_1",
+     "y": "h_0",
+     "n": 60,
+     "rho": 0.0539361438,
+     "ci": [
+      -0.218326881,
+      0.3209176503
+     ],
+     "p_one_sided": 0.3411608044
+    },
+    "burst_even_outcome_odd": {
+     "x": "b_0",
+     "y": "h_1",
+     "n": 60,
+     "rho": -0.0956985663,
+     "ci": [
+      -0.3481477901,
+      0.1638607107
+     ],
+     "p_one_sided": 0.7664961211
+    }
+   }
+  }
+ },
+ "reproduction_gate": {
+  "values_compared": 14,
+  "passed": true
+ },
+ "outcome_overlap_spearman": {
+  "original": {
+   "original": 1.0,
+   "time": -0.383041958,
+   "quick": 0.7928758741,
+   "unblocked": 0.277229021
+  },
+  "time": {
+   "original": -0.383041958,
+   "time": 1.0,
+   "quick": -0.5513548951,
+   "unblocked": -0.0241258741
+  },
+  "quick": {
+   "original": 0.7928758741,
+   "time": -0.5513548951,
+   "quick": 1.0,
+   "unblocked": 0.3062062937
+  },
+  "unblocked": {
+   "original": 0.277229021,
+   "time": -0.0241258741,
+   "quick": 0.3062062937,
+   "unblocked": 1.0
+  }
+ }
+}
