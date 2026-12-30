@@ -266,3 +266,36 @@ def fig_nfl_links() -> Path:
     ax.set_title("Seven pre-registered Combine → NFL tests: every interval spans zero; only the Combine-only check is clear")
     ax.grid(axis="y", visible=False)
     return _save(fig, "fig05_combine_to_nfl_effects")
+
+
+# ---------------------------------------------------------------- fig 6: DL burst, drill vs game vs pressure
+def fig_dl_game_burst() -> Path:
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_h_c3 import frame
+    from run_h_d1 import MIN_RUSH, game_plays, player_table
+    from src import io
+    res = json.loads((RES / "h_d1_results.json").read_text())
+    p = player_table(game_plays().filter(pl.col("combine_position") == "DL"))
+    p = p[p.n_rush >= MIN_RUSH]
+    drill = (pl.read_parquet(io.interim_dir() / "dl_burst.parquet")
+             .filter(pl.col("detected"), pl.col("drill") == "PASS_RUSH_DRILL").group_by("nfl_id").agg(drill=pl.mean("v_1s")).to_pandas())
+    left = p.merge(drill, on="nfl_id")
+    right = p.merge(frame("DL", 100)[["nfl_id", "poe"]], on="nfl_id").assign(poe=lambda q: q.poe * 100)
+    panels = [(left, "drill", "game_burst", res["primary"]["DL_burst"], "Combine drill burst → NFL game burst: no clear link",
+               "speed 1.0 s into the Combine pass-rush drill (yd/s)", "game burst vs same alignment (yd/s)"),
+              (right, "game_burst", "poe", res["exploratory_outcome"]["DL game burst vs pressure"],
+               "NFL game burst → pressure: clear link (exploratory)",
+               "game burst vs same alignment (yd/s)", "pressure rate vs expected (pct points)")]
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.0), gridspec_kw={"wspace": 0.22})
+    for ax, (q, x, y, s, title, xl, yl) in zip(axes, panels):
+        assert len(q) == s["n"], (len(q), s["n"])
+        ax.axhline(0, color=GREY, lw=1, ls=":")
+        ax.scatter(q[x], q[y], s=48, color=BLUE, alpha=0.75, edgecolor="white", linewidth=0.8, zorder=3)
+        xs = np.linspace(q[x].min(), q[x].max(), 10)
+        ax.plot(xs, np.polyval(np.polyfit(q[x], q[y], 1), xs), color=INK, lw=1.8, zorder=4)
+        ax.set_title(title + "\n" + m(f"ρ = {s['rho']:+.2f} [{s['ci'][0]:+.2f}, {s['ci'][1]:+.2f}], n = {s['n']} players"), fontsize=11.5)
+        ax.set_xlabel(xl); ax.set_ylabel(yl)
+    fig.suptitle("Defensive linemen with more burst in games create more pressure, but the Combine drill does not show who they are",
+                 x=0.07, ha="left", fontsize=13, fontweight="bold", y=1.06)
+    return _save(fig, "fig06_dl_game_burst_and_pressure")
