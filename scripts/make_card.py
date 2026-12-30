@@ -35,8 +35,8 @@ def card(path: Path, dpi: int) -> None:
         ax.plot([0, 250], [yy, yy], color="white", alpha=0.07, lw=1)
     ax.text(20, 222, "THE VALIDITY", color="white", fontsize=20, fontweight="bold", va="center")
     ax.text(20, 194, "LADDER", color="white", fontsize=20, fontweight="bold", va="center")
-    ax.text(20, 150, "Which Combine tracking\nsignals carry to the NFL?", color="#DDE8E3",
-            fontsize=10.5, va="center", linespacing=1.3)
+    ax.text(20, 150, "Can Combine tracking predict\nfuture NFL game performance?", color="#DDE8E3",
+            fontsize=9.8, va="center", linespacing=1.3)
     ax.text(20, 48, "10 Hz Combine tracking · 510 rookies\n7 pre-registered NFL tests", color="#A9C2B8",
             fontsize=7.5, va="center", linespacing=1.4)
     ax.text(20, 18, "NFL Big Data Bowl 2027", color="#A9C2B8", fontsize=7.5, va="center", style="italic")
@@ -55,7 +55,7 @@ def card(path: Path, dpi: int) -> None:
                                         linestyle="-" if v != "–" else "--"))
             ax.text(x0 + j * cw, y - 0.5, sym, ha="center", va="center", fontsize=13, fontweight="bold",
                     color={"–": GREY, "~": INK}.get(v, "white"))
-    ax.text(405, 42, "Lineman drills measure up.\nNone added NFL signal.", ha="center", va="center", fontsize=10.5,
+    ax.text(405, 42, "Lineman drills measure up.\nNone improved NFL predictions.", ha="center", va="center", fontsize=10.5,
             color=INK, fontweight="bold", linespacing=1.2)
     fig.savefig(path, dpi=dpi, facecolor=BG)
     plt.close(fig)

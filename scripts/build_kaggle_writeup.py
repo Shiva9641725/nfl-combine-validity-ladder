@@ -13,7 +13,7 @@ OUTPUT = ROOT / "reports" / "kaggle_writeup_body.md"
 
 BASE = "https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F"
 IMAGE_URLS = {
-    "fig01_validity_ladder.png": ("cc21bf983ae6e4d91174b5714242cdeb", "1798566833773190"),
+    "fig01_validity_ladder.png": ("8065100faed171b2b908a32e8f65bfbf", "1798663611981929"),
     "fig02_brake_turn_go_anatomy.png": ("141fed8a3b15683828754bc85ee801d6", "1798566860714584"),
     "fig03_full_effort_by_position.png": ("99992c04ea38b32631fedabfcff45ea8", "1798566872232799"),
     "fig04_drill_pace_vs_agility_tests.png": ("a276623918e5d25b662488b1c375e12b", "1798566883009821"),
