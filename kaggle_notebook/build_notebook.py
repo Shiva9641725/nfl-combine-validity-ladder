@@ -42,7 +42,7 @@ def writefile(rel: str) -> None:
 
 
 md("""
-# The Validity Ladder: Which Combine Tracking Signals Carry to the NFL?
+# The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?
 
 **NFL Big Data Bowl 2027: companion notebook to the writeup.**
 
