@@ -166,6 +166,16 @@ distance, θ, time to 90% exit speed. All are derived from smoothed x/y, not fro
 | Results | **Run 2026-12-17 as registered.** DL (n = 51): +0.12 pp per SD [−0.53, +0.76], Holm p = 0.72. OL (n = 53): +0.13 pp [−0.25, +0.51], Holm p = 0.75. Leave-one-class-out ΔR² −0.02 (DL), −0.19 (OL). All sensitivity checks null. Exploratory: stopwatch agility time is also null for both (n = 26 / 37). Output: results/h_c3_results.json. |
 | Final conclusion | **Not supported.** Drill agility, though a valid agility measure, does not predict NFL pressure in this rookie cohort. Neither does any baseline Combine measure, so pressure rate in years 1–3 looks driven by factors the Combine does not capture. The CIs rule out more than about 0.8 pp per SD for DL (about 8% of the 9.9% base rate) and more than 0.25 pp per SD of protection benefit for OL. |
 
+### H-E1: Drill pace and three kinds of DL pressure (exploratory follow-up to H-C3)
+| Field | Entry |
+|---|---|
+| Hypothesis ID | H-E1 (2026-12-30; specified in methodology.md section 7 after H-C3 and H-D1 were known; not preregistered) |
+| Research question | Does the H-C3 null change for time to pressure, quick-pressure rate or unblocked-pressure rate? |
+| Method | Same model, controls, threshold and held-out check as H-C3; Holm across the three |
+| Results | Null for all three (Holm p = 0.76 each, n = 51). Exploratory: game burst goes with quick pressure (rho +0.34 with controls, n = 65). |
+| Limits | Unblocked pressures are too rare (median 1 per player); time to pressure exists only for pressures |
+| Final conclusion | **Not supported.** The H-C3 conclusion holds for every pressure definition. See pressure_outcomes_followup.md. |
+
 ---
 
 ## Direction D: Lineman movement in games (follow-up, added 2026-12-30)

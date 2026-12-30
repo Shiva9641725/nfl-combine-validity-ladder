@@ -1,12 +1,12 @@
-# The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?
+# From Combine Drills to NFL Performance: What Player-Tracking Metrics Tell Us
 
-*A four-rung validity ladder for 10 Hz Combine tracking, tested on three drill families and 510 rookies*
+*Defensive line burst in games correlated with quarterback pressure; Combine tracking did not detectably improve NFL predictions.*
 
 <!-- Every number comes from results/*.json or reports/methodology.md. -->
 
-**Bottom line:** Do not move players up or down the board based on these tracking metrics. None we tested
-detectably improved predictions of NFL performance beyond known factors such as draft slot, weight and stopwatch
-times. Their one limited draft use is a rough agility estimate for linemen who skip testing.
+**Bottom line:** Do not raise or lower a player's draft, trade or roster value based on the Combine tracking metrics we
+tested. None detectably improved predictions of NFL performance beyond known factors such as draft slot, weight and
+stopwatch times. One limited use holds up: a rough agility estimate for linemen who skip testing.
 
 ## 1. The scouting question
 
@@ -22,7 +22,9 @@ lineman drill pace. Each metric then had to pass four questions:
 3. **Valid?** Does it agree with an established test of the same trait?
 4. **Transfers?** Does it predict regular-season NFL play *beyond* the stopwatch, weight and draft slot?
 
-We call this the **validity ladder**. Figure 1 shows where each drill family stops.
+We call this the **validity ladder**. Figure 1 shows where each drill family stops. A metric can pass the early checks and
+still fail to predict games. Defensive line drill pace did just that: it agreed with 3-cone and shuttle times
+(ρ = −0.66) but showed no detectable link to pressure.
 
 ![Validity ladder: a 3-by-4 grid of drill families against the four rungs. WR route drills fail rungs 1 and 2, rung 3 was not reached, and they fail rung 4. DL burst passes rungs 1 to 3 and fails rung 4. Big-man drill pace passes rungs 1 and 3, is partial on rung 2 (DL only) and fails rung 4. Each cell shows the deciding statistic.](../results/figures/fig01_validity_ladder.png)
 
@@ -79,7 +81,7 @@ receivers do not slow down in that drill.*
 ### 4.1 Receivers do not show their speed in route drills; linemen do
 
 Receivers' top speed in route drills barely tracked the 40 (ρ = −0.09, n = 97), but their top speed in NFL games did
-(ρ = −0.45, n = 75). Receivers probably control their pace in the drills. Defensive linemen were the opposite: their
+(ρ = −0.45, n = 75). Defensive linemen were the opposite: their
 pass-rush-drill speed closely tracked the 40 (ρ = −0.72, n = 94).
 
 ![Dot-and-interval chart of the Spearman correlation between drill speed and 40-yard time for eight measures. DL and OL measures are between −0.39 and −0.72 with intervals clear of zero. DB, WR and TE drill measures are near −0.1 with intervals crossing zero. WR top speed in NFL games is −0.45.](../results/figures/fig03_full_effort_by_position.png)
@@ -90,7 +92,7 @@ pass-rush-drill speed closely tracked the 40 (ρ = −0.72, n = 94).
 coverage.** The WR tests fit that reading:
 
 - **Not consistent:** Speed kept through breaks varied across a receiver's five route drills (Cronbach's α = 0.30,
-  interval −0.08 to 0.51). Repeats of the same drill agreed only moderately (r = 0.45, n = 39).
+  interval −0.08 to 0.51).
 - **No detectable link to separation:** Drill breaks were no more related to NFL separation on the matching
   route (ρ = −0.06, interval −0.19 to 0.08) than on other routes (p = 0.63).
 - **Game movement was inconclusive:** Drill and game speed retention showed no link (ρ = −0.05, p = 0.78), but our
@@ -111,8 +113,7 @@ times once the 40 and weight were known (ΔR² = 0.000).
 *Figure 4. Drill pace against agility times, by position. Quicker times are plotted upward.*
 
 **Players who skipped agility testing moved like those who tested** (standardized difference +0.05, interval −0.13 to
-0.23). So drill pace can give a rough agility estimate for linemen, most usefully for the 18 DL and 21 OL who also have
-no 40.
+0.23). Among those who skipped, 18 DL and 21 OL also have no 40.
 
 ### 4.3 No Combine metric improved predictions of future regular-season NFL game performance
 
@@ -126,6 +127,8 @@ Every NFL interval includes zero.*
   predictions for a new class worse (ΔR² = −0.14).
 - **Drill pace and pressure:** One standard deviation more pace went with +0.12 points of pressure rate for
   DL (interval −0.53 to +0.76, corrected p = 0.72, n = 51) and +0.13 points of pressure allowed for OL (interval −0.25 to +0.51, corrected p = 0.75, n = 53).
+- **Other kinds of pressure:** In an exploratory follow-up, DL drill pace also showed no detectable link to time to
+  pressure, quick pressure or unblocked pressure (corrected p = 0.76 for each, n = 51).
 - **Known factors did no better:** The 40, weight and draft slot did not predict pressure in a new class either (R² ≤ 0).
 
 ### 4.4 Follow-up: burst in games goes with pressure
@@ -146,44 +149,47 @@ dot is one defensive lineman.*
   (+0.46) and the other uncertain (+0.23, interval −0.05 to +0.48).
 - **Drill pace and game top speed:** Inconclusive for DL and OL, because the 40 did not track game top speed either.
 
-## 5. What this means for teams
+## 5. Practical applications
 
-**Defensive line:** Faster drill pace went with quicker agility times but showed no detectable link to pressure. Drill
-burst showed no detectable link to get-off or to burst in games. Game burst did go with pressure, though that link is
-exploratory.
+When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to
+tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking
+should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely
+reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL
+separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game
+performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
+player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
 
-**Offensive line:** Drill pace is a weaker, noisier agility guide (reliability 0.32), with no detectable link to pressure
-allowed.
+### Trades and roster decisions: defensive linemen
 
-**Wide receiver:** Route-drill speed barely tracked the 40, and speed kept through breaks showed no detectable link to
-separation.
+Neither Combine first-step burst nor drill pace is a validated reason to trade for, move or keep a current player
+(section 4.3). We did not study trades or roster moves
+directly.
 
-**What the null results mean:** We found no large, dependable Combine-to-NFL effect. Smaller ones could have been missed,
-so this does not prove there is none.
+### Evidence that supports action
 
-### Recommendations
+- **Linemen missing agility times:** 67 DL and 48 OL here skipped both tests. When stopwatch times exist, rely on those.
+- **New metrics:** Require all four checks before one enters a player-value model.
 
-- **DL prospects:** When agility times are missing (67 DL here), use drill pace to compare roughly with tested peers.
-  Otherwise, rely on the stopwatch.
-- **DL already in the NFL:** Measure burst from game tracking over at least 50 pass rushes (our minimum), not from the Combine
-  drill.
-- **OL prospects:** Use drill pace the same way (48 OL skipped both tests), with less confidence.
-- **WR:** Treat route-drill tracking as technique, not evidence of game speed or separation.
-- **All positions:** Before using a new metric, ask the four ladder questions. Start with the quickest: does drill speed track
-  the 40?
-- **Future Combines:** Consider one full-speed rep per route, then retest.
+### Evidence that supports caution
 
-## 6. Key limitations
+- **Defensive line game burst:** Burst measured in NFL games went with pressure (ρ = +0.38), but Combine burst did not
+  detectably identify it. This link is exploratory: a lead to test, not a basis for pricing a trade.
 
-- **Small samples.** NFL tests included only 51–76 players and excluded low-snap players. Standardized effects below
-  roughly 0.25–0.3 could be missed.
-- **Order of the work.** The original NFL tests were pre-registered, but the ladder framing came afterward. The game-burst
-  analysis was added after the original results were known, and its pressure link was not a main test.
-- **What the data cannot show.** Recordings began mid-motion, missing true stance-to-move quickness. Game tracking covers
-  only these 510 players, so separation and pressure come from the provided play data. Full effort is inferred from
-  speed, not observed.
-- **Associations, not causes.** All findings need replication, starting with the 2026 class.
+## 6. Limitations and what they mean for decisions
+
+- **Small samples:** NFL tests had 51–76 players and could miss modest effects (standardized effects below roughly
+  0.25–0.3). Players with few snaps were excluded, so do not extend the results to them.
+- **Observational data:** These are associations. They do not show that training a drill trait would improve play.
+- **Inconclusive receiver test:** The comparison of drill and game movement failed its own validity check, so it supports
+  no conclusion either way.
+- **Timing of analyses:** The original NFL tests were pre-registered. The ladder, the game-burst analysis and the
+  extra pressure tests came after those results.
+- **What the data cannot show:** Recordings began mid-motion, missing true stance-to-move quickness. Full effort is
+  inferred from speed, not observed.
+
+**Next steps:** Repeat the checks and the game-burst analysis on the 2026 class, and test one full-speed rep per receiver
+route if a future Combine records them.
 
 ## Appendix
 
-- Public Kaggle notebook: [The Validity Ladder: Combine Tracking to NFL](https://www.kaggle.com/code/shivamohajerani/the-validity-ladder-combine-tracking-to-nfl). It rebuilds every figure and result from the competition data.
+- Public Kaggle notebook: [The Validity Ladder: Combine Tracking to NFL](https://www.kaggle.com/code/shivamohajerani/the-validity-ladder-combine-tracking-to-nfl).

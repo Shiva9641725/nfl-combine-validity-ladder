@@ -385,3 +385,56 @@ anything beyond the 40, weight and draft slot?
   has it. The first half is exploratory and is an association, not a cause.
 
 Output: results/h_d1_results.json and results/h_d1_diagnostics.json.
+
+## 7. Follow-up specification: H-E1, three kinds of DL pressure (written 2026-12-30, before any association with these outcomes was computed)
+
+**Status: exploratory follow-up, not a preregistered test.** It was requested after H-C3 and H-D1 were known and after
+the writeup was submitted. Only outcome-only facts (counts, missing values, alignment averages) had been seen.
+
+### 7.1 Question
+Does the H-C3 result (drill pace vs DL pressure) change if pressure is measured as (1) time to pressure,
+(2) quick-pressure rate or (3) unblocked-pressure rate?
+
+### 7.2 Outcomes (same plays as H-C3: DL, REG, not nullified, `blitzing`, dropback; players with >= 100 rushes)
+| Outcome | Definition | Expected sign for faster pace |
+|---|---|---|
+| Original | `time_to_pressure` not null / rushes | + |
+| Time to pressure | mean `time_to_pressure` (s) over the player's pressures only | - (sooner) |
+| Quick rate | `quick_pressure` TRUE / rushes (host: within 2.50 s) | + |
+| Unblocked rate | `unblocked_pressure` TRUE / rushes | + (kept for parity; no strong football reason) |
+
+### 7.3 Unchanged
+Predictor (pace composite), covariates, OLS with HC3, one-sided tests, >= 100 rushes, alignment adjustment, beta-binomial
+shrinkage for rates, leave-one-draft-class-out check, all five sensitivity checks, seed.
+
+### 7.4 Changes forced by the outcomes
+1. **Time to pressure is an average in seconds, not a rate.** The beta-binomial does not apply, so it uses the project's
+   existing normal shrinkage (`eb_shrink`, H-B1) on time minus the alignment mean, weighted by number of pressures.
+2. **Missing quick flags:** 9 pressures have no flag; all have times of 2.6 s or more, so they are counted as not quick.
+3. **Missing unblocked flags:** 23 rushes, none with a pressure, are counted as no unblocked pressure.
+4. **Multiple testing:** Holm across the three new tests, and also across all five (these three plus the two H-C3 tests).
+
+### 7.5 Added for this request
+- EDGE-majority and interior-majority players (share of pass rushes from EDGE, cut at 0.5), as in H-B1 and H-D1.
+- In-sample R2 beside the leave-one-class-out R2; split-half reliability and shrinkage weight for each outcome.
+- The H-D1 exploratory link (game burst vs pressure), rerun for each outcome, BH-corrected across the three.
+- Sensitivity for time to pressure: players with >= 10 pressures.
+
+### 7.6 Checks and limits stated in advance
+- The code must first reproduce the saved H-C3 DL and H-D1 results exactly.
+- Time to pressure exists only when there was a pressure: it says how fast successes were, not how often they came.
+- Unblocked pressures are rare (243 in 27,354 rushes; 21 of 65 players have none).
+- `unblocked_pressure` is described by the host in terms of a lineman's gap, but is filled in on rushers' rows. We read it
+  as "this rusher was unblocked".
+- The three outcomes overlap with each other and with the original, so they are not independent evidence.
+
+### 7.7 Result (2026-12-30)
+- **Drill pace: null for all three.** Time -0.015 s per SD [-0.076, +0.046]; quick +0.10 pp [-0.20, +0.40]; unblocked
+  +0.03 pp [-0.08, +0.15]; n = 51, Holm p = 0.76 for each. Held-out R2 change +0.006, -0.026, -0.006.
+- **Game burst (exploratory, controls included):** quick rho +0.34 [+0.10, +0.55]; time -0.23 [-0.47, 0.00];
+  unblocked +0.14 [-0.12, +0.35]; n = 65.
+- **Post-hoc finding:** as shrunk, the unblocked score mostly encodes alignment (rho -0.80 with EDGE share), so its held-out
+  baseline R2 of 0.55 is an artefact (-0.03 unshrunk). Original and quick conclusions do not depend on this.
+- **Deviation:** HC3 intervals are computed without a leverage-1 player where one exists (200+ rushes only).
+
+Full report: reports/pressure_outcomes_followup.md.
