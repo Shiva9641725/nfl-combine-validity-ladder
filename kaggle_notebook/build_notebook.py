@@ -21,7 +21,8 @@ MODULES = ["src/io.py", "src/features/kinematics.py", "src/features/btg.py", "sr
 SCRIPTS = ["scripts/build_parquet.py", "scripts/build_features.py", "scripts/run_measurement_checks.py",
            "scripts/run_h_a3.py", "scripts/run_h_a2.py", "scripts/run_h_b1.py", "scripts/run_direction_c.py",
            "scripts/run_h_c3.py", "scripts/build_lineman_game.py", "scripts/run_h_d1.py",
-           "scripts/run_h_d1_diagnostics.py", "scripts/make_figures.py"]
+           "scripts/run_h_d1_diagnostics.py", "scripts/run_h_e1.py", "scripts/run_h_e1_diagnostics.py",
+           "scripts/make_figures.py"]
 
 cells: list[dict] = []
 
@@ -44,7 +45,7 @@ def writefile(rel: str) -> None:
 md("""
 # The Validity Ladder: Can Combine Tracking Predict Future NFL Game Performance?
 
-**NFL Big Data Bowl 2027: companion notebook to the writeup.**
+**NFL Big Data Bowl 2027: companion notebook to the writeup "From Combine Drills to NFL Performance: What Player-Tracking Metrics Tell Us".**
 
 The writeup tests 10 Hz Combine tracking against a four-rung **validity ladder**:
 
@@ -63,6 +64,7 @@ drill pace.
 - the measurement checks;
 - the seven original pre-registered Combine → NFL tests;
 - the follow-up on linemen's movement in games;
+- the follow-up on three kinds of defensive-line pressure;
 - the six figures.
 
 Every number in the writeup is printed here, and a ledger at the end lists them in one place.
@@ -242,6 +244,26 @@ it, and whether it holds when burst and pressure come from different games.
 code("%run scripts/run_h_d1_diagnostics.py")
 
 md("""
+### 5.7 H-E1 (exploratory follow-up): does the pressure result change with the kind of pressure?
+
+**Not pre-registered.** Requested after the results above were known. Definitions were written down before any association
+was computed. Same players, model, controls and held-out check as H-C3, with three other outcomes:
+
+- **Time to pressure:** average seconds, on rushes with a pressure only, so it uses the normal shrinkage from H-B1.
+- **Quick-pressure rate:** pressures under 2.5 s per rush. Nine pressures have no flag; all took 2.6 s or more, so they
+  count as not quick.
+- **Unblocked-pressure rate:** very rare (243 in 27,354 rushes). Rushes with no flag had no pressure and count as none.
+
+The code first checks that it reproduces the original pressure results. Holm correction covers the three new tests.
+""")
+code("%run scripts/run_h_e1.py")
+md("""
+The check below was chosen **after** seeing the results. The unblocked-pressure score mostly reflects whether a player
+lines up on the edge, so its high held-out R² is not real predictive power. It disappears without shrinkage.
+""")
+code("%run scripts/run_h_e1_diagnostics.py")
+
+md("""
 ## 6. Figures
 
 Built from the cached features and the `results/*.json` files written above. Nothing is typed in except
@@ -262,9 +284,9 @@ Every headline number in the writeup, read back from the result files this noteb
 code("""
 import json, pandas as pd
 R = {p.stem: json.loads(p.read_text()) for p in Path("results").glob("*.json")}
-mc, a3, a2, b1, c, c3, r1, d1, d1x = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
+mc, a3, a2, b1, c, c3, r1, d1, d1x, e1 = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
                                             "direction_c_results", "h_c3_results", "rung1_full_effort",
-                                            "h_d1_results", "h_d1_diagnostics"])
+                                            "h_d1_results", "h_d1_diagnostics", "h_e1_results"])
 ci = lambda v, k=1: f"[{v[0]*k:+.2f}, {v[1]*k:+.2f}]"
 rows = [
     ("1 Full effort", "WR route-drill top speed vs 40 (exploratory)", f"ρ = {r1['wr_route_vmax']['rho']:+.2f} {ci(r1['wr_route_vmax']['ci'])}", r1['wr_route_vmax']['n']),
@@ -288,6 +310,8 @@ rows = [
     ("Follow-up", "DL game burst → pressure (exploratory)", f"ρ = {d1['exploratory_outcome']['DL game burst vs pressure']['rho']:+.2f} {ci(d1['exploratory_outcome']['DL game burst vs pressure']['ci'])}", d1['exploratory_outcome']['DL game burst vs pressure']['n']),
     ("Follow-up", "  controlling for weight, EDGE share, draft slot", f"ρ = {d1x['burst_vs_pressure_partial']['rho']:+.2f} {ci(d1x['burst_vs_pressure_partial']['ci'])}", d1x['burst_vs_pressure_partial']['n']),
     ("Follow-up", "  burst and pressure from different games (two ways)", " / ".join(f"{s['rho']:+.2f} {ci(s['ci'])}" for s in d1x['split_games'].values()), d1x['split_games']['burst_odd_vs_pressure_even']['n']),
+    *[("Follow-up", f"H-E1 DL pace → {label} (exploratory)", f"{s['beta_per_sd']:+.3f} [{s['ci'][0]:+.3f}, {s['ci'][1]:+.3f}] {s['unit']} per SD; Holm p = {s['p_holm_3']:.2f}", s['n'])
+      for label, s in ((lab, e1['pace'][k]['primary']) for k, lab in (("time", "time to pressure"), ("quick", "quick-pressure rate"), ("unblocked", "unblocked-pressure rate")))],
 ]
 pd.set_option("display.max_colwidth", 120)
 display(pd.DataFrame(rows, columns=["Rung", "Quantity", "Estimate [95% CI]", "n"]))
@@ -316,6 +340,19 @@ md("""
   stopwatch.
 - **Follow-up: burst in games goes with pressure** for defensive linemen (exploratory), but burst in the Combine
   pass-rush drill does not show who has it.
+- **Follow-up: the kind of pressure does not change the result.** Drill pace showed no detectable link to time to
+  pressure, quick pressure or unblocked pressure (exploratory).
+- **For teams:** none of these metrics is a validated reason to raise or lower a player's draft, trade or roster value.
+
+### Practical applications
+
+When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to
+tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking
+should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely
+reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL
+separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game
+performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
+player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
 
 All results are observational associations. The full discussion and limitations are in the writeup.
 
