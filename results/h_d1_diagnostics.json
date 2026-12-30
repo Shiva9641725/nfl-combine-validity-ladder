@@ -1,0 +1,106 @@
+{
+ "burst_vs_pressure_partial": {
+  "n": 65,
+  "controls": [
+   "weight_z",
+   "edge_share",
+   "log_pick"
+  ],
+  "rho": 0.4736553538,
+  "ci": [
+   0.2548231228,
+   0.6492440335
+  ],
+  "p_two_sided": 0.0001009219
+ },
+ "split_games": {
+  "burst_odd_vs_pressure_even": {
+   "x": "b_1",
+   "y": "h_0",
+   "n": 60,
+   "rho": 0.4634620728,
+   "ci": [
+    0.2405898735,
+    0.6484253591
+   ],
+   "p_one_sided": 9.603e-05
+  },
+  "burst_even_vs_pressure_odd": {
+   "x": "b_0",
+   "y": "h_1",
+   "n": 60,
+   "rho": 0.2269519311,
+   "ci": [
+    -0.0541970865,
+    0.4790850673
+   ],
+   "p_one_sided": 0.0405956385
+  }
+ },
+ "v05_vs_pressure": {
+  "x": "game_v05",
+  "y": "poe",
+  "n": 65,
+  "rho": 0.3920891608,
+  "ci": [
+   0.1286861364,
+   0.5971079902
+  ],
+  "p_one_sided": 0.0006185543
+ },
+ "v05_vs_pressure_partial": {
+  "n": 65,
+  "controls": [
+   "weight_z",
+   "edge_share",
+   "log_pick"
+  ],
+  "rho": 0.4649267663,
+  "ci": [
+   0.2130876029,
+   0.6541182861
+  ],
+  "p_two_sided": 0.0001406073
+ },
+ "split_vs_game_burst_partial": {
+  "n": 61,
+  "controls": [
+   "weight_z",
+   "edge_share"
+  ],
+  "rho": -0.0541072058,
+  "ci": [
+   -0.3423503414,
+   0.2044701368
+  ],
+  "p_two_sided": 0.6839996322
+ },
+ "f40_vs_game_burst_partial": {
+  "n": 59,
+  "controls": [
+   "weight_z",
+   "edge_share"
+  ],
+  "rho": 0.0932150491,
+  "ci": [
+   -0.2202706214,
+   0.4123300545
+  ],
+  "p_two_sided": 0.4904013678
+ },
+ "bh_q_secondary_and_exploratory": {
+  "DL f40_v_1s vs game burst": 0.0445382214,
+  "DL prd_v_1s vs game speed at 0.5 s": 0.4388161989,
+  "DL 10-yd split vs game burst": 0.0059138319,
+  "DL burst >=200 rushes": 0.7653896543,
+  "DL pace >=200 plays": 0.5073620045,
+  "OL pace >=200 plays": 0.6988095874,
+  "DL burst EDGE": 0.8369804397,
+  "DL burst interior": 0.7653896543,
+  "DL pace EDGE": 0.7653896543,
+  "DL pace interior": 0.8366360616,
+  "DL game burst vs pressure": 0.0059138319,
+  "DL game top speed vs pressure": 0.9565989198,
+  "OL game top speed vs pressure allowed": 0.9565989198
+ }
+}
