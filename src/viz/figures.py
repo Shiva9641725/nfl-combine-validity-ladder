@@ -82,7 +82,7 @@ def fig_validity_ladder(rung1: dict) -> Path:
             (F, f"pressure: DL {c3['DL']['beta_pct_points_per_sd']:+.1f} pp/SD\nOL {c3['OL']['beta_pct_points_per_sd']:+.1f} pp/SD (both ns)")]),
     ]
     cols = ["1  Full effort?\ndrill speed\ntracks the 40", "2  Repeatable?\nsame player,\nsame answer",
-            "3  Valid?\nagrees with the\nstopwatch test", "4  Transfers?\nNFL signal beyond what\nteams already measure"]
+            "3  Valid?\nagrees with the\nstopwatch test", "4  Transfers?\npredicts NFL games beyond\nwhat teams already measure"]
     style = {P: ("#DCEBF5", BLUE, "✓  pass"), F: ("#F9E1D3", VERM, "✗  fail"), N: ("#F2F2F2", GREY, "–  not tested"),
              "partial": ("#FBEFD3", ORANGE, "~  partial (DL only)")}
     rows = [(n, [(v, m(t)) for v, t in cells]) for n, cells in rows]   # typographic minus
@@ -104,8 +104,8 @@ def fig_validity_ladder(rung1: dict) -> Path:
         for j in range(3):
             ax.annotate("", xy=(1.35 + j + 1.03, y + 0.5), xytext=(1.35 + j + 0.97, y + 0.5),
                         arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1))
-    ax.set_title("No Combine tracking signal climbed all four rungs: big-man drills are valid but do not "
-                 "add NFL signal; WR route drills fail at rung 1", fontsize=12.5, loc="left", pad=6)
+    ax.set_title("No Combine tracking metric climbed all four rungs: big-man drills are valid but do not improve predictions of\n"
+                 "regular-season NFL game performance; WR route drills fail at rung 1", fontsize=12.5, loc="left", pad=6)
     return _save(fig, "fig01_validity_ladder")
 
 
