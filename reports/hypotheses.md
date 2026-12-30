@@ -168,6 +168,17 @@ distance, θ, time to 90% exit speed. All are derived from smoothed x/y, not fro
 
 ---
 
+## Direction D: Lineman movement in games (follow-up, added 2026-12-30)
+
+### H-D1: Lineman Combine movement transfers to in-game movement
+- **Question:** do linemen who move faster in Combine drills move faster in NFL games?
+- **Motivation:** lineman game tracking had not been used in any earlier test.
+- **Positions:** DL, OL. **Method, confounders and validation:** methodology.md section 6, written before its results.
+- **Expected:** positive rank correlations.
+- **Result:** not supported. DL drill burst vs game burst rho = +0.10 [-0.11, +0.30], Holm p = 0.59, n = 76. The two
+  drill-pace tests are not interpreted because their positive control failed.
+- **Exploratory:** DL game burst relates to pressure (rho +0.38, n = 65; +0.47 with weight, role and draft slot controlled).
+- **Conclusion:** game burst goes with pressure, but the Combine pass-rush drill does not identify who has it.
 ## Parked ideas (lower priority; see competition_analysis.md §7)
 - **H-P1 (RQ6):** OL lateral mirror/recovery mechanics → `peak_pressure_probability_allowed`. Feasible; noisier outcome.
 - **H-P2 (RQ7):** DB backpedal-to-drive transition → in-game acceleration after `pass_forward`. Outcome is weak (no separation-allowed field; ball untracked).

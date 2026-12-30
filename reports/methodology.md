@@ -312,3 +312,76 @@ Null for both groups.
 
 Output: results/h_c3_results.json.
 
+## 6. Pre-specification: H-D1, lineman movement transfer (written 2026-12-30, before any lineman game-tracking measure was extracted or compared with Combine data)
+
+**Timing, stated openly.** This test was added after H-A1 to H-C3 were known, at the user's request, because
+lineman game tracking had not been used. It is specified before its own results but is not independent of
+what we had already learned. Any writeup must say it was a follow-up.
+
+### 6.1 Question
+Do linemen who move faster in Combine drills also move faster in NFL games? If so, does the drill add
+anything beyond the 40, weight and draft slot?
+
+### 6.2 Game measures (REG season, not nullified, `lined_up_position` not null)
+- **Processing:** x/y smoothed exactly as for the Combine (`compute_kinematics`), from 0.5 s before
+  `ball_snap` to the first play-ending event, at most 8 s after the snap.
+- **Game burst (DL):** pass rushes only (`blitzing`, `pass_result` not null). Speed 1.0 s after first
+  reaching 1 yd/s, the Combine definition. Onset must fall within 1.5 s of the snap.
+- **Game top speed (DL and OL):** peak smoothed speed on each play. Plays with a peak above 12 yd/s are
+  dropped as errors and counted.
+- **Role adjustment:** play value minus the mean of its `lined_up_position` × dropback cell.
+- **Player value:** burst = mean of adjusted plays (≥ 50 rushes). Top speed = 90th percentile of adjusted
+  plays (≥ 100 plays), because a maximum would grow with playing time.
+
+### 6.3 Gates, checked before the primary tests
+1. Odd/even split-half r ≥ 0.4 for each game measure.
+2. **Positive control:** game top speed must correlate with the 40 (ρ < 0, one-sided p < 0.05) in each group.
+   If it fails, that group's top-speed test is not interpreted.
+
+### 6.4 Three co-primary tests (Spearman ρ, one-sided, ρ > 0, Holm-corrected; 2,000-sample bootstrap CI)
+1. DL: pass-rush-drill `v_1s` vs game burst.
+2. DL: drill pace vs game top speed.
+3. OL: drill pace vs game top speed.
+
+### 6.5 Does it add to what teams know? (for every primary, whatever its result)
+- OLS with HC3 errors: game measure ~ z(Combine metric) + stopwatch + weight + log(pick) + UDFA + class.
+  Stopwatch = 10-yd split for burst, 40 for top speed.
+- Leave-one-draft-class-out ΔR² against the same baseline.
+
+### 6.6 Secondary and exploratory (reported whatever they show)
+- 40-yd-dash `v_1s` vs game burst; game speed 0.5 s after onset (before most contact); partial ρ controlling
+  for weight; ≥ 200 plays; EDGE-majority and interior-majority DL.
+- Exploratory: does game burst or game top speed itself relate to pressure over expected?
+
+### 6.7 Interpretation rules, fixed in advance
+- **Transfers:** Holm p < 0.05 with gates passed. **Adds signal:** also a positive coefficient with one-sided
+  p < 0.05 in 6.5 AND ΔR² > 0.
+- Transfer without added signal means "the drill shows real game movement, but the stopwatch already has it".
+- Movement transfer is not performance. It is not evidence of better play by itself.
+
+### 6.8 Limits stated in advance
+- Linemen are engaged by blockers within about a second, so game burst is partly contested.
+- Players below the snap thresholds are excluded. About 50–90 players per test: ρ below about 0.3 may be missed.
+
+
+### 6.9 Result (2026-12-30; primary tests run as specified)
+- **Data:** 132,819 lineman plays; burst measured on 25,169 of 27,349 DL pass rushes (92%).
+- **Gate 1 passed:** split-half r = 0.76 (DL game burst), 0.53 (DL top speed), 0.88 (OL top speed).
+- **Gate 2 failed in both groups:** the 40 does not track game top speed (DL rho -0.08, OL -0.01). The two
+  drill-pace tests are therefore not interpreted.
+- **Primary, DL drill burst vs game burst: null.** rho = +0.10 [-0.11, +0.30], Holm p = 0.59, n = 76. It adds
+  nothing beyond the split, weight, pick and class (OOS R2 change -0.024).
+- **Not interpreted:** DL pace rho = +0.05 (n = 76); OL pace rho = +0.09 (n = 69).
+- **Exploratory:** DL game burst relates to pressure over expected, rho = +0.38 [+0.12, +0.59], n = 65,
+  q = 0.006.
+
+### 6.10 Exploratory checks chosen after seeing 6.9 (scripts/run_h_d1_diagnostics.py)
+- Game burst vs pressure, controlling for weight, EDGE share and draft slot: rho = +0.47 [+0.25, +0.65].
+- Different games on each side: +0.46 (burst odd, pressure even) and +0.23 [-0.05, +0.48] (the reverse).
+- Speed 0.5 s after onset, before most contact: +0.39 raw, +0.47 with controls.
+- The 10-yd split (rho -0.40) and 40-yd burst (+0.30) relate to game burst, but not after controlling for
+  weight and EDGE share (-0.05 and +0.09).
+- **Reading:** get-up-and-go in games goes with pressure, but the Combine pass-rush drill does not identify who
+  has it. The first half is exploratory and is an association, not a cause.
+
+Output: results/h_d1_results.json and results/h_d1_diagnostics.json.

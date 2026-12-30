@@ -1,0 +1,133 @@
+**Bottom line:** Do not move players up or down the board based on these tracking metrics. None we tested detectably improved predictions of NFL performance beyond known factors such as draft slot, weight and stopwatch times. Their one limited draft use is a rough agility estimate for linemen who skip testing.
+
+## 1. The scouting question
+
+The Combine now records player tracking ten times per second, not just stopwatch times. This cohort has 6,310 drill attempts from 510 rookies, and 287 of them (56%) skipped both the 3-cone and the shuttle. Which of those traces should a scout trust?
+
+We built tracking metrics for three drill families: wide receiver route breaks, defensive line first-step burst, and lineman drill pace. Each metric then had to pass four questions:
+
+1. **Full effort?** Are faster athletes faster in the drill?
+2. **Repeatable?** Does the same player get the same number twice?
+3. **Valid?** Does it agree with an established test of the same trait?
+4. **Transfers?** Does it predict regular-season NFL play *beyond* the stopwatch, weight and draft slot?
+
+We call this the **validity ladder**. Figure 1 shows where each drill family stops.
+
+![Drill families against four rungs. WR route drills fail 1, 2 and 4. DL burst fails only 4. Big-man drill pace is partial on 2, fails 4.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2Fcc21bf983ae6e4d91174b5714242cdeb%2Ffig01_validity_ladder.png?generation=1798566833773190&alt=media)
+
+*Figure 1. No Combine tracking signal climbed all four rungs.*
+
+## 2. What we measured
+
+We smoothed each player's 10 Hz `x`, `y` path (Savitzky–Golay filter, 0.5 s window, quadratic), then calculated speed and acceleration from it. Our speeds matched the provider's `s` to within 1%.
+
+The key quantity is **along-path acceleration**, which shows a player speeding up or, when negative, braking:
+
+$$a_{\parallel}(t) = \frac{\mathbf{v}(t)\cdot\mathbf{a}(t)}{\lVert \mathbf{v}(t) \rVert}$$
+
+We used three metrics a scout can read:
+
+- **Brake–Turn–Go (WR):** splits each route break into braking, turning and re-acceleration (Figure 2). **Speed retention** is the slowest speed in the break divided by entry speed: how much speed the receiver keeps through the cut.
+- **First-step burst (DL):** speed 1.0 s after the player first reaches 1 yd/s. Recordings start with the player already moving, so we could not time the move out of the stance.
+- **Drill pace (all positions):** path length divided by active time, averaged over a player's position drills and compared within the same drill, year and position.
+
+![One curl-route rep: path colored by braking and accelerating, and speed over time, entry 7.0 yd/s, slowest 1.9.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F141fed8a3b15683828754bc85ee801d6%2Ffig02_brake_turn_go_anatomy.png?generation=1798566860714584&alt=media)
+
+*Figure 2. Brake–Turn–Go on one typical curl rep. Breaks were detected on 92% of WR attempts.*
+
+## 3. How we linked the Combine to the NFL
+
+We wrote down each Combine-to-NFL test before computing its result: the model, the sample rules and the expected direction. NFL outcomes came from regular-season games only (`season_type == 'REG'`), using game tracking and `player_play.csv`. The design handles three football problems:
+
+- **Position.** Every test stays inside one position group.
+- **Opportunity.** We set minimum play counts, and pulled small-sample results toward the group average (empirical Bayes).
+- **What teams already know.** Lineman models control for draft slot, weight and the relevant stopwatch time. We checked them by fitting two draft classes and predicting the third. The WR separation test compares each receiver with themselves across routes, which cancels out draft slot, quarterback and overall talent.
+
+| Family | NFL outcome (regular season) | Players | Controls | Design |
+|---|---|---|---|---|
+| WR route breaks | Separation at the throw on the *same* route type (out, curl/comeback, in, corner) | 70 | Each player is their own control | Matched-vs-mismatched route contrast; exact permutation test |
+| WR route breaks | Speed retention on 6,743 game breaks | 66 | Positive control: entry speed | Matched route correlation |
+| DL burst | Get-off over expected (alignment- and dropback-adjusted) | 65 | 10-yd split, weight, draft pick, class, EDGE share | OLS, HC3 |
+| DL / OL pace | Pressure rate over expected / pressure allowed over expected | 51 / 53 | 40, weight, draft pick, class | OLS, HC3; Holm across the two groups |
+
+*Table 1. The seven original pre-registered estimates, including the positive control. The NFL outcomes were stable between odd and even plays: separation 0.90, get-off 0.93, DL pressure 0.74, OL pressure allowed 0.61. We dropped slants because receivers do not slow down in that drill.*
+
+## 4. Results
+
+### 4.1 Receivers do not show their speed in route drills; linemen do
+
+Receivers' top speed in route drills barely tracked the 40 (ρ = −0.09, n = 97), but their top speed in NFL games did (ρ = −0.45, n = 75). Receivers probably control their pace in the drills. Defensive linemen were the opposite: their pass-rush-drill speed closely tracked the 40 (ρ = −0.72, n = 94).
+
+![Drill speed against 40 time. DL and OL correlations run from −0.39 to −0.72; DB, WR and TE are near −0.1. WR game speed is −0.45.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F99992c04ea38b32631fedabfcff45ea8%2Ffig03_full_effort_by_position.png?generation=1798566872232799&alt=media)
+
+*Figure 3. Exploratory check: drill speed against the 40, with 95% intervals (used throughout).*
+
+**A trait measured below full speed may describe how a receiver runs a drill, not how they run a route against coverage.** The WR tests fit that reading:
+
+- **Not consistent:** Speed kept through breaks varied across a receiver's five route drills (Cronbach's α = 0.30, interval −0.08 to 0.51). Repeats of the same drill agreed only moderately (r = 0.45, n = 39).
+- **No detectable link to separation:** Drill breaks were no more related to NFL separation on the matching route (ρ = −0.06, interval −0.19 to 0.08) than on other routes (p = 0.63).
+- **Game movement was inconclusive:** Drill and game speed retention showed no link (ρ = −0.05, p = 0.78), but our check also failed: drill entry speed did not track game entry speed (ρ = 0.01, interval −0.14 to 0.16). Break detection in games was also patchy, from 73% on outs to 29% on curls and comebacks.
+
+### 4.2 Lineman drills measure real athletic ability
+
+**DL burst** was repeatable (0.61 in the pass-rush drill, 0.83 in the 40) and agreed with the 10-yard split (ρ = −0.34 and −0.49).
+
+**Drill pace** went with quicker 3-cone and shuttle times (ρ = −0.35, interval −0.47 to −0.22, 223 testers). The link was strongest for DL (ρ = −0.66), then OL (ρ = −0.36). Across positions, pace did not improve predictions of agility times once the 40 and weight were known (ΔR² = 0.000).
+
+![Scatter panels of drill pace against agility time by position. Strong for DL, ρ = −0.66; moderate for OL, ρ = −0.36; weak for DB, WR and TE.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2Fa276623918e5d25b662488b1c375e12b%2Ffig04_drill_pace_vs_agility_tests.png?generation=1798566883009821&alt=media)
+
+*Figure 4. Drill pace against agility times, by position. Quicker times are plotted upward.*
+
+**Players who skipped agility testing moved like those who tested** (standardized difference +0.05, interval −0.13 to 0.23). So drill pace can give a rough agility estimate for linemen, most usefully for the 18 DL and 21 OL who also have no 40.
+
+### 4.3 No Combine metric added detectable NFL signal
+
+![Seven Combine-to-NFL effects, all intervals crossing zero. Reference: drill pace with agility times, +0.35.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F79c8b516781b9bfa3b56ac0c84b7df89%2Ffig05_combine_to_nfl_effects.png?generation=1798566894332263&alt=media)
+
+*Figure 5. The seven estimates from Table 1. Positive means better Combine movement went with a better NFL result. Every NFL interval includes zero.*
+
+- **DL burst and get-off:** One standard deviation more burst went with a get-off 8 ms slower (interval 23 ms faster to 39 ms slower, n = 65). Adding burst made predictions for a new class worse (ΔR² = −0.14).
+- **Drill pace and pressure:** One standard deviation more pace went with +0.12 points of pressure rate for DL (interval −0.53 to +0.76, corrected p = 0.72, n = 51) and +0.13 points of pressure allowed for OL (interval −0.25 to +0.51, corrected p = 0.75, n = 53).
+- **Known factors did no better:** The 40, weight and draft slot did not predict pressure in a new class either (R² ≤ 0).
+
+### 4.4 Follow-up: burst in games goes with pressure
+
+After seeing these results, we added one analysis of 132,819 regular-season lineman plays, again writing the method down first. **Game burst** uses the drill definition on NFL pass rushes, compared with players in the same alignment. It was a stable trait (split-half r = 0.76).
+
+![Two scatter plots. Drill burst against game burst, nearly flat, ρ = +0.10. Game burst against pressure, rising, ρ = +0.38.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F94211883ae34b40f57f9a8ea5816cf21%2Ffig06_dl_game_burst_and_pressure.png?generation=1798660006912594&alt=media)
+
+*Figure 6. Drill burst did not show who had game burst (left), but game burst went with pressure (right, exploratory). Each dot is one defensive lineman.*
+
+- **Drill burst and game burst:** No detectable link (ρ = +0.10, interval −0.11 to +0.30, corrected p = 0.59, n = 76).
+- **Game burst and pressure:** A link (ρ = +0.38, interval +0.12 to +0.59, n = 65). It held after controlling for weight, edge or interior role, and draft slot (+0.47). With burst and pressure taken from different games, one check was clear (+0.46) and the other uncertain (+0.23, interval −0.05 to +0.48).
+- **Drill pace and game top speed:** Inconclusive for DL and OL, because the 40 did not track game top speed either.
+
+## 5. What this means for teams
+
+**Defensive line:** Faster drill pace went with quicker agility times but showed no detectable link to pressure. Drill burst showed no detectable link to get-off or to burst in games. Game burst did go with pressure, though that link is exploratory.
+
+**Offensive line:** Drill pace is a weaker, noisier agility guide (reliability 0.32), with no detectable link to pressure allowed.
+
+**Wide receiver:** Route-drill speed barely tracked the 40, and speed kept through breaks showed no detectable link to separation.
+
+**What the null results mean:** We found no large, dependable Combine-to-NFL effect. Smaller ones could have been missed, so this does not prove there is none.
+
+### Recommendations
+
+- **DL prospects:** When agility times are missing (67 DL here), use drill pace to compare roughly with tested peers. Otherwise, rely on the stopwatch.
+- **DL already in the NFL:** Measure burst from game tracking over at least 50 pass rushes (our minimum), not from the Combine drill.
+- **OL prospects:** Use drill pace the same way (48 OL skipped both tests), with less confidence.
+- **WR:** Treat route-drill tracking as technique, not evidence of game speed or separation.
+- **All positions:** Before using a new metric, ask the four ladder questions. Start with the quickest: does drill speed track the 40?
+- **Future Combines:** Consider one full-speed rep per route, then retest.
+
+## 6. Key limitations
+
+- **Small samples.** NFL tests included only 51–76 players and excluded low-snap players. Standardized effects below roughly 0.25–0.3 could be missed.
+- **Order of the work.** The original NFL tests were pre-registered, but the ladder framing came afterward. The game-burst analysis was added after the original results were known, and its pressure link was not a main test.
+- **What the data cannot show.** Recordings began mid-motion, missing true stance-to-move quickness. Game tracking covers only these 510 players, so separation and pressure come from the provided play data. Full effort is inferred from speed, not observed.
+- **Associations, not causes.** All findings need replication, starting with the 2026 class.
+
+## Appendix
+
+- Public Kaggle notebook: [The Validity Ladder: Combine Tracking to NFL](https://www.kaggle.com/code/shivamohajerani/the-validity-ladder-combine-tracking-to-nfl). It rebuilds every figure and result from the competition data.
