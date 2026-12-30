@@ -16,11 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "kaggle_notebook" / "combine-tracking-validity-ladder.ipynb"
 
 MODULES = ["src/io.py", "src/features/kinematics.py", "src/features/btg.py", "src/features/combine_btg.py",
-           "src/features/game_routes.py", "src/features/burst.py", "src/features/drill_agility.py",
+           "src/features/game_routes.py", "src/features/burst.py", "src/features/drill_agility.py", "src/features/lineman_game.py",
            "src/models/route_transfer.py", "src/viz/figures.py"]
 SCRIPTS = ["scripts/build_parquet.py", "scripts/build_features.py", "scripts/run_measurement_checks.py",
            "scripts/run_h_a3.py", "scripts/run_h_a2.py", "scripts/run_h_b1.py", "scripts/run_direction_c.py",
-           "scripts/run_h_c3.py", "scripts/make_figures.py"]
+           "scripts/run_h_c3.py", "scripts/build_lineman_game.py", "scripts/run_h_d1.py",
+           "scripts/run_h_d1_diagnostics.py", "scripts/make_figures.py"]
 
 cells: list[dict] = []
 
@@ -60,8 +61,9 @@ drill pace.
 - the Parquet cache;
 - the engineered features;
 - the measurement checks;
-- the seven pre-registered Combine → NFL tests;
-- the five figures.
+- the seven original pre-registered Combine → NFL tests;
+- the follow-up on linemen's movement in games;
+- the six figures.
 
 Every number in the writeup is printed here, and a ledger at the end lists them in one place.
 
@@ -74,8 +76,8 @@ Every number in the writeup is printed here, and a ledger at the end lists them 
   Each test section below says what was fixed in advance.
 - Only aggregates are printed. The converted data is cached in a temporary folder and is not part of this
   notebook's output.
-- Runtime: about 3 minutes end to end on a desktop CPU. Allow more on a Kaggle CPU session. The
-  longest steps are the CSV → Parquet conversion and the in-game break extraction.
+- Runtime: about 6 minutes end to end on a desktop CPU. Allow more on a Kaggle CPU session. The
+  longest steps are the CSV → Parquet conversion, the in-game break extraction and the lineman plays.
 - Two independent runs from the raw CSVs reproduce every number in `results/*.json` exactly.
 """)
 
@@ -117,8 +119,9 @@ md("""
 | `src/features/game_routes.py` | In-game routes, standardized to one direction and cut from the snap to the throw. |
 | `src/features/burst.py` | DL first-step burst: speed 1.0 s after first reaching 1 yd/s. |
 | `src/features/drill_agility.py` | Drill pace (path length / active time) and change-of-direction features for every drill. |
+| `src/features/lineman_game.py` | Linemen's movement on every regular-season play: top speed, and burst on pass rushes. |
 | `src/models/route_transfer.py` | Route-matched transfer statistics: empirical-Bayes shrinkage, exact permutation tests, bootstrap. |
-| `src/viz/figures.py` | The five writeup figures (Okabe–Ito palette, checked for colour blindness). |
+| `src/viz/figures.py` | The six writeup figures (Okabe–Ito palette, checked for colour blindness). |
 """)
 for m in MODULES:
     writefile(m)
@@ -219,6 +222,26 @@ Rates are beta-binomial shrunk, with controls for the 40, weight, draft slot and
 code("%run scripts/run_h_c3.py")
 
 md("""
+### 5.6 H-D1 (follow-up): do linemen move in games the way they move in Combine drills?
+
+**Added after the results above were known.** The measures, the three main tests and the decision rules were
+written down before any lineman game movement was measured.
+
+- **Game burst (DL):** speed 1.0 s after first reaching 1 yd/s, on pass rushes, relative to the same alignment.
+- **Game top speed (DL, OL):** 90th percentile of peak speed per play, relative to the same alignment and play type.
+- **Gates:** split-half reliability of at least 0.4, and a positive control (the 40 must track game top speed).
+- **Main tests:** three Spearman correlations, Holm-corrected. The link from game movement to pressure was
+  planned as exploratory.
+""")
+code("%run scripts/build_lineman_game.py")
+code("%run scripts/run_h_d1.py")
+md("""
+The checks below were chosen **after** seeing the pressure link. They ask whether weight, role or draft slot explains
+it, and whether it holds when burst and pressure come from different games.
+""")
+code("%run scripts/run_h_d1_diagnostics.py")
+
+md("""
 ## 6. Figures
 
 Built from the cached features and the `results/*.json` files written above. Nothing is typed in except
@@ -239,8 +262,9 @@ Every headline number in the writeup, read back from the result files this noteb
 code("""
 import json, pandas as pd
 R = {p.stem: json.loads(p.read_text()) for p in Path("results").glob("*.json")}
-mc, a3, a2, b1, c, c3, r1 = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
-                                            "direction_c_results", "h_c3_results", "rung1_full_effort"])
+mc, a3, a2, b1, c, c3, r1, d1, d1x = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
+                                            "direction_c_results", "h_c3_results", "rung1_full_effort",
+                                            "h_d1_results", "h_d1_diagnostics"])
 ci = lambda v, k=1: f"[{v[0]*k:+.2f}, {v[1]*k:+.2f}]"
 rows = [
     ("1 Full effort", "WR route-drill top speed vs 40 (exploratory)", f"ρ = {r1['wr_route_vmax']['rho']:+.2f} {ci(r1['wr_route_vmax']['ci'])}", r1['wr_route_vmax']['n']),
@@ -258,6 +282,12 @@ rows = [
     ("4 Transfers", "H-B1 burst → get-off (ms per SD)", f"{b1['primary']['beta_per_sd']*1000:+.1f} [{b1['primary']['ci'][0]*1000:+.0f}, {b1['primary']['ci'][1]*1000:+.0f}]; p = {b1['primary']['p_one_sided']:.2f}; LOCO ΔR² {b1['primary_loco']['delta']:+.2f}", b1['primary']['n']),
     ("4 Transfers", "H-C3 DL pace → pressure (pp per SD)", f"{c3['primary']['DL']['beta_pct_points_per_sd']:+.2f} {ci(c3['primary']['DL']['ci'])}; Holm p = {c3['primary']['DL']['p_holm']:.2f}", c3['primary']['DL']['n']),
     ("4 Transfers", "H-C3 OL pace → pressure allowed (pp per SD)", f"{c3['primary']['OL']['beta_pct_points_per_sd']:+.2f} {ci(c3['primary']['OL']['ci'])}; Holm p = {c3['primary']['OL']['p_holm']:.2f}", c3['primary']['OL']['n']),
+    ("Follow-up", "H-D1 DL game burst, split-half r", f"{d1['reliability']['DL_game_burst']['r']:.2f}", d1['reliability']['DL_game_burst']['players']),
+    ("Follow-up", "H-D1 DL drill burst → game burst", f"ρ = {d1['primary']['DL_burst']['rho']:+.2f} {ci(d1['primary']['DL_burst']['ci'])}; Holm p = {d1['primary']['DL_burst']['p_holm']:.2f}", d1['primary']['DL_burst']['n']),
+    ("Follow-up", "H-D1 positive control, 40 vs game top speed (DL / OL): failed", f"ρ = {d1['positive_control']['DL']['rho']:+.2f} / {d1['positive_control']['OL']['rho']:+.2f}", f"{d1['positive_control']['DL']['n']} / {d1['positive_control']['OL']['n']}"),
+    ("Follow-up", "DL game burst → pressure (exploratory)", f"ρ = {d1['exploratory_outcome']['DL game burst vs pressure']['rho']:+.2f} {ci(d1['exploratory_outcome']['DL game burst vs pressure']['ci'])}", d1['exploratory_outcome']['DL game burst vs pressure']['n']),
+    ("Follow-up", "  controlling for weight, EDGE share, draft slot", f"ρ = {d1x['burst_vs_pressure_partial']['rho']:+.2f} {ci(d1x['burst_vs_pressure_partial']['ci'])}", d1x['burst_vs_pressure_partial']['n']),
+    ("Follow-up", "  burst and pressure from different games (two ways)", " / ".join(f"{s['rho']:+.2f} {ci(s['ci'])}" for s in d1x['split_games'].values()), d1x['split_games']['burst_odd_vs_pressure_even']['n']),
 ]
 pd.set_option("display.max_colwidth", 120)
 display(pd.DataFrame(rows, columns=["Rung", "Quantity", "Estimate [95% CI]", "n"]))
@@ -284,6 +314,8 @@ md("""
   3-cone and shuttle, but shows no detectable link to NFL pressure.
 - **No Combine measure predicts early-career pressure out of sample,** whether from tracking or the
   stopwatch.
+- **Follow-up: burst in games goes with pressure** for defensive linemen (exploratory), but burst in the Combine
+  pass-rush drill does not show who has it.
 
 All results are observational associations. The full discussion and limitations are in the writeup.
 

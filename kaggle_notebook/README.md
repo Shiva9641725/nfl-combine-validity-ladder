@@ -13,8 +13,8 @@ collapsed `%%writefile` cells). It then runs the whole pipeline from the raw com
 1. Parquet cache
 2. Features
 3. Measurement checks
-4. The seven pre-registered tests
-5. The five figures
+4. The seven original pre-registered tests, and the follow-up on linemen's movement in games
+5. The six figures
 6. A results ledger
 
 ## Publishing (done by the user on Kaggle)
