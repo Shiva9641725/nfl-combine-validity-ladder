@@ -26,8 +26,8 @@ We call this the **validity ladder**. Figure 1 shows where each drill family sto
 
 ![Validity ladder: a 3-by-4 grid of drill families against the four rungs. WR route drills fail rungs 1 and 2, rung 3 was not reached, and they fail rung 4. DL burst passes rungs 1 to 3 and fails rung 4. Big-man drill pace passes rungs 1 and 3, is partial on rung 2 (DL only) and fails rung 4. Each cell shows the deciding statistic.](../results/figures/fig01_validity_ladder.png)
 
-*Figure 1. No Combine tracking metric climbed all four rungs, so none improved predictions of future
-regular-season NFL game performance.*
+*Figure 1. Where each drill family stops. None passed the last check: improving predictions of future
+regular-season NFL game performance. Burst measured in games was more promising (Figure 6).*
 
 ## 2. What we measured
 
@@ -120,13 +120,14 @@ times once the 40 and weight were known (ΔR² = 0.000).
 *Figure 5. The seven estimates from Table 1. Positive means better Combine movement went with a better NFL result.
 Every NFL interval includes zero.*
 
-- **DL burst and get-off:** One standard deviation more burst went with a get-off 8 ms slower (interval 23 ms
-  faster to 39 ms slower, n = 65). Adding burst made
+Effects are for one standard deviation more of the Combine metric.
+
+- **DL burst and get-off:** No detectable link (get-off 8 ms slower, interval 23 ms faster to 39 ms slower, n = 65). Adding burst made
   predictions for a new class worse (ΔR² = −0.14).
-- **Drill pace and pressure:** One standard deviation more pace went with +0.12 points of pressure rate for
-  DL (interval −0.53 to +0.76, corrected p = 0.72, n = 51) and +0.13 points of pressure allowed for OL (interval −0.25 to +0.51, corrected p = 0.75, n = 53).
-- **Other kinds of pressure:** In an exploratory follow-up, DL drill pace also showed no detectable link to time to
-  pressure, quick pressure or unblocked pressure (corrected p = 0.76 for each, n = 51).
+- **Drill pace and pressure:** No detectable link for DL (+0.12 points of pressure rate, interval −0.53 to
+  +0.76, n = 51) or OL (+0.13 points of pressure allowed, interval −0.25 to +0.51, n = 53).
+- **Other kinds of pressure:** DL drill pace gave the same result for time to pressure, quick pressure and unblocked
+  pressure (exploratory, n = 51).
 - **Yards after the catch:** Receivers' burst and peak acceleration in the 40 showed no reliable link
   (exploratory, n = 38). One of four tests passed, but its outcome was too noisy to trust.
 - **Known factors did no better:** The 40, weight and draft slot did not predict pressure in a new class either (R² ≤ 0).
@@ -152,12 +153,15 @@ dot is one defensive lineman.*
 ## 5. Practical applications
 
 When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to
-tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking
-should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely
-reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL
-separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game
-performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
-player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
+tested peers. It is more reliable for defensive linemen than for offensive linemen.
+
+Do not treat wide receiver route-drill tracking as evidence of game speed or separation. Drill speed barely tracked sprint
+speed, likely because receivers run the drills at a controlled pace. Speed kept through breaks showed no detectable link to
+NFL separation on matching routes.
+
+None of the Combine metrics we tested detectably improved predictions of NFL game performance beyond draft slot, weight and
+stopwatch times. They are not a validated basis for player valuation or trades. Our samples are small, so modest effects are
+still possible.
 
 ### Coach's manual
 
@@ -172,8 +176,8 @@ at about 0.4 yd/s or more. Whether the training adds pressure is untested.
 
 ### Evidence that supports caution
 
-- **Defensive line game burst:** Burst measured in NFL games went with pressure (ρ = +0.38), but Combine burst did not
-  detectably identify it. This link is exploratory: a lead to test, not a basis for pricing a trade.
+- **Defensive line game burst:** Treat its link with pressure (section 4.4) as a lead to test, not a basis for pricing a
+  trade.
 
 ## 6. Limitations and what they mean for decisions
 
