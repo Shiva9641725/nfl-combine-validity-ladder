@@ -57,8 +57,8 @@ still possible.
 
 ### Coach's manual
 
-[**Burst: A Coach's Manual (PDF, 7 pages)**](reports/coach_manual.pdf) shows how to test, train and track burst for defensive
-linemen, with a page for wide receivers and a blank player record. The main rule for linemen: run four 40s before training
+[**Burst: A Coach's Manual (PDF, 6 pages)**](reports/coach_manual.pdf) shows how to test, train and track burst for defensive
+linemen, with a blank player record. The main rule: run four 40s before training
 and four after, and trust a change only if it is about 0.4 yd/s or more. Whether the training adds pressure is untested.
 
 Read the full report in [reports/final_writeup.md](reports/final_writeup.md).
