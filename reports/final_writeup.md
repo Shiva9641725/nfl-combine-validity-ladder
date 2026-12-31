@@ -183,7 +183,7 @@ still possible.
 
 ### Coach's manual
 
-Our [seven-page manual](https://github.com/Shiva9641725/nfl-combine-validity-ladder/blob/main/reports/coach_manual.pdf)
+Our [six-page manual](https://github.com/Shiva9641725/nfl-combine-validity-ladder/blob/main/reports/coach_manual.pdf)
 shows coaches how to test, train and track burst. With four 40s before and after training, trust a lineman's change only
 at about 0.4 yd/s or more. Whether the training adds pressure is untested.
 

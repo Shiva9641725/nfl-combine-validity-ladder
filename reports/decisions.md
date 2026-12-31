@@ -2,6 +2,7 @@
 
 | Date | Decision | Why | Revisit if |
 |---|---|---|---|
+| 2026-12-30 | **Wide receiver page removed from the coach's manual; the manual now covers defensive linemen only.** The receiver analysis (H-F1) stays in the writeup and notebook. | User request: the receiver results do not support coaching advice. | A receiver result that holds up |
 | 2026-12-30 | **H-G1 added: whole speed curves and Combine-to-game curve comparison for DL, in the writeup (section 4.5, Figure 7), manual and notebook.** | User request, from outside advice. | A new class changes the result |
 | 2026-12-30 | **Coach's manual added (reports/coach_manual.pdf) and published with the project. Receiver page added from H-F1 (burst and P98 acceleration vs yards after the catch): no reliable link.** | User request; the user approved publishing it to GitHub, the notebook and the writeup. | A strength coach or former player finds a problem in the training page |
 | 2026-12-30 | **Section 5 is now "Practical applications" with the user's paragraph, also in the notebook and README; subtitle corrected.** Repeated lines cut to stay under the limit (1,990 words including alt text). | User request. | The user wants more changes before January 6 |
