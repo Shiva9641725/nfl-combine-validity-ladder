@@ -15,7 +15,14 @@ fb, fr, pr = F["benchmarks"], F["retest"], P["retest"]
 mdc = fr["mdc95_by_reps"]
 H = json.loads((ROOT / "results/h_f1_results.json").read_text())
 Y = {r["year"]: r["on1"] for r in json.loads((ROOT / "results/h_f1_diagnostics.json").read_text())["year_means"]["DL"]}
+K = json.loads((ROOT / "results/h_g1_results.json").read_text())
+KD = json.loads((ROOT / "results/h_g1_diagnostics.json").read_text())
 W, WB, WP, WG = H["manual"], H["primary"]["burst -> yac"], H["primary"]["p98 -> yac"], H["combine_to_game"]["burst"]
+
+
+def curve_row(label: str, k: str) -> str:
+    v = K["mean_curves"][k]
+    return f"<tr><td>{label}</td>" + "".join(f"<td>{v[i]:.1f}</td>" for i in (4, 9, 14)) + "</tr>"
 
 
 def wy(s: dict) -> str:
@@ -174,9 +181,17 @@ average change across a position group is easier to see.</p></section>
 the edge and {I['normal_block_to_block_change_95']:.1f} inside. A smaller move is normal. A bigger one is a reason to check film, role and health.</p>
 <p class="small">Players with at least 50 rushes from that spot. Block-to-block changes: {E['block_players']} edge and {I['block_players']} interior players.</p>
 
-<h2>For scouts and front offices</h2>
+<h3>Should you look at the whole speed curve?</h3>
+<table class="num"><tr><th>Average speed (yd/s) after the player starts moving</th><th>0.5 s</th><th>1.0 s</th><th>1.5 s</th></tr>
+{curve_row("40-yard dash", "f40")}{curve_row("Pass-rush drill", "prd")}{curve_row("NFL pass rushes", "game")}</table>
+<ul><li><b>One burst score is usually enough.</b> Most of the difference between linemen's curves ({100*K["variance_explained"][0]:.0f}%) was being faster the whole way.</li>
+<li><b>Some linemen start fast and others build late, and this is steady in games.</b> Neither pattern clearly went with more pressure, so don't coach one into the other.</li>
+<li><b>Compare games with the 40, not the pass-rush drill.</b> The 40 curve looked a little like the player's own game curve. The drill curve did not.</li></ul>
+</section><section class="page"><h2>For scouts and front offices</h2>
 <ul><li><b>Hidden talent:</b> When a lineman skips the 3-cone and shuttle, pace through the Combine position drills gives a rough idea of
 agility. It is more reliable for defensive linemen than offensive linemen. It did not predict pressure.</li>
+<li><b>The 40 speed curve:</b> It matched a player's own game curve better than {K["primary"]["f40 whole curve"]["mean_percentile"]:.0f}% of other players' (chance is 50%).
+Without stopwatch times, weight, role and draft slot, that fell to {KD["f40 without everything teams know"]["mean_percentile"]:.0f}%, so it adds nothing clear to a grade.</li>
 <li><b>Avoiding busts:</b> Don't raise a grade because of Combine burst or drill pace. Neither clearly improved predictions of NFL
 performance beyond draft slot, weight and stopwatch times.</li>
 <li><b>Player development:</b> Track each player against their own past numbers, first in testing and then in games.</li></ul>

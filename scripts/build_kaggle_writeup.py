@@ -19,6 +19,7 @@ IMAGE_URLS = {
     "fig04_drill_pace_vs_agility_tests.png": ("a276623918e5d25b662488b1c375e12b", "1798566883009821"),
     "fig05_combine_to_nfl_effects.png": ("79c8b516781b9bfa3b56ac0c84b7df89", "1798566894332263"),
     "fig06_dl_game_burst_and_pressure.png": ("94211883ae34b40f57f9a8ea5816cf21", "1798660006912594"),
+    "fig07_dl_speed_curves.png": ("a958a385858baa2466a7d9503a767f83", "1798682425866646"),
 }
 
 
