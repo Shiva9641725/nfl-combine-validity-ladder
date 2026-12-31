@@ -496,3 +496,62 @@ Few players (about 41 with every control), YAC is noisy and depends on scheme, t
 - An independent recomputation from the raw CSVs matched the unshrunk estimates.
 
 Output: results/h_f1_results.json and results/h_f1_diagnostics.json.
+
+## 9. Follow-up specification: H-G1, whole speed curves for defensive linemen (written 2026-12-30, before any curve score was computed)
+
+**Status: exploratory follow-up, requested by the user after all earlier results were known.** Known beforehand: single-number burst
+results (drill burst vs game burst rho +0.10; 40 burst vs game burst +0.30, about +0.09 with controls; game burst vs pressure +0.38). Only
+coverage had been checked for curves: 99.98% of the 25,169 scored rushes last at least 1.5 s after onset.
+
+### 9.1 Questions
+1. **Movement signatures:** does the whole start-up curve hold information that burst at 1.0 s misses, such as fast start vs late build?
+2. **Combine vs game:** does a player's Combine speed curve look like their own game speed curve?
+
+### 9.2 Curves
+- Smoothed speed (`compute_kinematics`) at 0.1, 0.2, ..., 1.5 s after first reaching 1 yd/s, for the 40, the pass-rush drill and NFL pass
+  rushes (same plays and onset rule as game burst; peak above 12 yd/s dropped).
+- Combine reps: minus the mean curve of the same drill and year, then averaged per player. Game rushes: minus the mean curve of the same
+  `lined_up_position`, then averaged per player (>= 50 rushes).
+
+### 9.3 Signatures (functional principal components)
+- One shared basis from the three sets of player curves, each scaled to equal total variance. The first two components are scored.
+- Sign: component 1 positive = faster overall. Component 2 positive = faster early (0.1-0.7 s) relative to late. Names are given only after
+  looking at the shapes, and variance explained is reported.
+- **Gate:** a score is interpreted only if its reliability is >= 0.4 (Combine: two reps, Spearman-Brown; game: odd/even rushes). Below that
+  a null is read as "too noisy to tell".
+
+### 9.4 Primary tests: Combine to game (one-sided, positive, Holm across all six)
+For each drill (40, pass-rush): component 1 vs game component 1; component 2 vs game component 2 (Spearman, bootstrap interval); and
+**whole-curve match**: curves divided by the between-player SD at each time point, then the percentile rank of a player's own game curve among all
+players' game curves by distance to their Combine curve. Chance is 50%; tested with 10,000 random re-pairings.
+
+### 9.5 Combine signatures and pressure (two-sided, Holm across four)
+Two components x two drills with the H-C3 model, controls and leave-one-class-out check (>= 100 rushes).
+
+### 9.6 Secondary
+- Combine to game beyond the 10-yd split, weight, draft pick and class. Whole-curve match after removing weight and EDGE share from both sides.
+- Game components vs pressure, controls included (BH across two); component 2 also controlling for component 1; different games on each side.
+- Sensitivity: 1.0 s window; >= 200 rushes; EDGE-majority and interior-majority players.
+
+### 9.7 Limits stated in advance
+Game curves include contact with a blocker. Combine recordings start with the player already moving. About 60-75 players per transfer test and
+about 50 per pressure test, so rho below about 0.3 may be missed. Curves share data with burst, so they are not independent evidence.
+
+### 9.8 Result (2026-12-30)
+- **Two components explain 98% of the differences between player curves** (84.7% and 13.3%). Component 1 is "faster throughout" and is nearly the
+  same as burst (rho 0.96 to 1.00). Component 2 is "fast start vs late build".
+- **Gates passed:** reliability 0.80 / 0.72 in the 40, 0.51 / 0.47 in the pass-rush drill (two reps, Spearman-Brown), 0.76 / 0.76 in games (odd/even r).
+- **Primary, Holm across six. 40:** component 1 rho +0.32 [+0.04, +0.56], p = 0.036; component 2 0.00 [-0.26, +0.24], p = 0.88;
+  **whole-curve match 59.9th percentile [52.7, 67.0], p = 0.009**, n = 59. **Pass-rush drill:** +0.09, +0.17 and 50.4 (all p >= 0.28), n = 76.
+- **Beyond the split, weight, pick and class:** no component adds clearly (p >= 0.07; held-out R2 change -0.038 to +0.044).
+- **Combine components and pressure:** null for all four (Holm p = 1.00; n = 49-50).
+- **Game components and pressure, controls included:** component 1 +0.50 [+0.28, +0.67] (this is the known burst link); component 2 -0.12 [-0.36, +0.16].
+- One of twelve subgroup estimates excluded zero (drill component 2, >= 200 rushes, +0.39, n = 37). It is not corrected and is not claimed.
+
+### 9.9 Checks chosen after seeing 9.8 (scripts/run_h_g1_diagnostics.py)
+- 40 match after removing 40 time, split, weight, draft pick and EDGE share from both sides: 54.4 [46.8, 61.6], p = 0.09. Weight alone: 55.7.
+- Leaving out any one draft class: 58.3 to 61.3 (p <= 0.04). Game curves within class: 59.0 (p = 0.006).
+- An independent recomputation from the raw CSVs (own smoothing, components and matching) gave 59.91 and 50.42.
+- **Reading:** the 40 shows a little real game movement, mostly through what teams already know. The curve adds no clear information.
+
+Output: results/h_g1_results.json and results/h_g1_diagnostics.json.

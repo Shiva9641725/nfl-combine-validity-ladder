@@ -106,6 +106,18 @@ After seeing these results, we added one analysis of 132,819 regular-season line
 - **Game burst and pressure:** A link (ρ = +0.38, interval +0.12 to +0.59, n = 65). It held after controlling for weight, edge or interior role, and draft slot (+0.47). With burst and pressure taken from different games, one check was clear (+0.46) and the other uncertain (+0.23, interval −0.05 to +0.48).
 - **Drill pace and game top speed:** Inconclusive for DL and OL, because the 40 did not track game top speed either.
 
+### 4.5 Follow-up: does the whole speed curve say more?
+
+We then compared whole speed curves over the first 1.5 s: each lineman's Combine reps against their own NFL pass rushes (exploratory).
+
+![Speed curves for the fastest and slowest thirds in the 40: 7.9 against 6.9 yd/s at 1.5 s, but 3.2 against 3.1 in games. Match to own game curve: 40, 60%; after known factors, 54%; drill, 50%.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2Fa958a385858baa2466a7d9503a767f83%2Ffig07_dl_speed_curves.png?generation=1798682425866646&alt=media)
+
+*Figure 7. Linemen faster in the 40 stayed only slightly faster in games (left, middle). The two curves matched only modestly (right).*
+
+- **Movement signatures:** Two patterns covered 98% of the differences between players. Most (85%) was being faster throughout, which burst already captures. The other, fast start against late build, was stable in games but showed no detectable link to pressure.
+- **Combine against games:** On average, the 40 curve was closer to a player's own game curve than to 60% of other players' (chance 50%, corrected p = 0.009, n = 59). The pass-rush drill curve was at chance (50%, n = 76).
+- **Beyond what teams know:** Without stopwatch times, weight, role and draft slot, the match fell to 54% (interval 47% to 62%).
+
 ## 5. Practical applications
 
 When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to tested peers. It is more reliable for defensive linemen than for offensive linemen.
@@ -116,7 +128,7 @@ None of the Combine metrics we tested detectably improved predictions of NFL gam
 
 ### Coach's manual
 
-Our [six-page manual](https://github.com/Shiva9641725/nfl-combine-validity-ladder/blob/main/reports/coach_manual.pdf) shows coaches how to test, train and track burst. With four 40s before and after training, trust a lineman's change only at about 0.4 yd/s or more. Whether the training adds pressure is untested.
+Our [seven-page manual](https://github.com/Shiva9641725/nfl-combine-validity-ladder/blob/main/reports/coach_manual.pdf) shows coaches how to test, train and track burst. With four 40s before and after training, trust a lineman's change only at about 0.4 yd/s or more. Whether the training adds pressure is untested.
 
 ### Evidence that supports action
 
@@ -132,7 +144,7 @@ Our [six-page manual](https://github.com/Shiva9641725/nfl-combine-validity-ladde
 - **Small samples:** NFL tests had 38–76 players and could miss modest effects (standardized effects below roughly 0.25–0.35). Players with few snaps were excluded, so do not extend the results to them.
 - **Observational data:** These are associations. They do not show that training a drill trait would improve play. We did not study trades directly.
 - **Inconclusive receiver test:** The comparison of drill and game movement failed its own validity check, so it supports no conclusion either way.
-- **Timing of analyses:** The original NFL tests were pre-registered. The ladder, the game-burst analysis and the extra pressure and receiver tests came after those results.
+- **Timing of analyses:** The original NFL tests were pre-registered. The ladder, the game-burst analysis and the extra pressure, receiver and speed-curve tests came after those results.
 - **What the data cannot show:** Recordings began mid-motion, missing true stance-to-move quickness. Full effort is inferred from speed, not observed.
 
 **Next steps:** Repeat the checks and the game-burst analysis on the 2026 class, and test one full-speed rep per receiver route if a future Combine records them.

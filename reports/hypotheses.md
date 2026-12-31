@@ -186,6 +186,15 @@ distance, θ, time to 90% exit speed. All are derived from smoothed x/y, not fro
 | Limits | Small sample; both predictors repeat poorly for receivers (ICC about 0.2) |
 | Final conclusion | **Not supported.** 40-yard burst and P98 acceleration are not usable predictors of YAC in this cohort. |
 
+### H-G1: Whole speed curves and movement signatures, DL (exploratory follow-up)
+| Field | Entry |
+|---|---|
+| Hypothesis ID | H-G1 (2026-12-30; specified in methodology.md section 9 before any curve score was computed; not preregistered) |
+| Research question | Does the whole start-up speed curve hold more than burst, and does a player's Combine curve look like their game curve? |
+| Relevant positions | DL |
+| Results | 40 curve matched the player's own game curve better than chance (59.9th percentile [52.7, 67.0], Holm p = 0.009, n = 59); 54.4 after known factors. Pass-rush drill 50.4 (n = 76). The "fast start vs late build" signature was stable in games but unrelated to pressure. |
+| Final conclusion | **Partly supported:** some movement carries over from the 40, but it adds nothing clear beyond what teams know. |
+
 ---
 
 ## Direction D: Lineman movement in games (follow-up, added 2026-12-30)
