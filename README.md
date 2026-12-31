@@ -32,11 +32,12 @@ rungs, which we call the **validity ladder**:
 | DL first-step burst | Repeatable (0.61 in the pass-rush drill, 0.83 in the 40) and agrees with the 10-yard split. No detectable link to NFL get-off (+8 ms per SD, 95% CI −23 to +39, n = 65). |
 | DL/OL drill pace | Agrees with the 3-cone and shuttle (DL ρ = −0.66, OL ρ = −0.36). No detectable link to NFL pressure (DL n = 51, OL n = 53). |
 | Follow-up: three kinds of pressure | DL drill pace also showed no detectable link to time to pressure, quick pressure or unblocked pressure (corrected p = 0.76 for each, n = 51; exploratory). |
+| Follow-up: receivers after the catch | Burst and peak (P98) acceleration in the 40 showed no reliable link to yards after the catch (burst +0.01 yd per SD, 95% CI −0.42 to +0.44, n = 38; exploratory). One of four tests passed, but its outcome was too noisy to trust. |
 | Follow-up: DL burst in NFL games | A stable trait (split-half r = 0.76) that goes with pressure (ρ = +0.38, 95% CI +0.12 to +0.59, n = 65; exploratory). Combine drill burst showed no detectable link to it (ρ = +0.10, 95% CI −0.11 to +0.30, n = 76). |
 
-**Limits:** each NFL test has only 51 to 76 players, so we can say that no large, dependable effect
+**Limits:** each NFL test has only 38 to 76 players, so we can say that no large, dependable effect
 showed up, not that the effect is zero. The test of WR movement in games is inconclusive because its positive control failed. The ladder
-framing came after the individual tests, which were pre-registered. The game-burst and three-pressure follow-ups were added after
+framing came after the individual tests, which were pre-registered. The game-burst, three-pressure and receiver follow-ups were added after
 the original results were known. All results are associations, not causal
 effects.
 
@@ -50,6 +51,12 @@ separation on matching routes. None of the tested Combine metrics showed detecta
 performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
 player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
 
+### Coach's manual
+
+[**Burst: A Coach's Manual (PDF, 6 pages)**](reports/coach_manual.pdf) shows how to test, train and track burst for defensive
+linemen, with a page for wide receivers and a blank player record. The main rule for linemen: run four 40s before training
+and four after, and trust a change only if it is about 0.4 yd/s or more. Whether the training adds pressure is untested.
+
 Read the full report in [reports/final_writeup.md](reports/final_writeup.md).
 
 ## Repository guide
@@ -61,7 +68,7 @@ Read the full report in [reports/final_writeup.md](reports/final_writeup.md).
 | `scripts/` | Runnable steps of the analysis |
 | `kaggle_notebook/` | Self-contained Kaggle notebook and the script that generates it |
 | `results/` | Aggregated results (JSON) and final figures |
-| `reports/` | Writeup, methodology with pre-registrations and deviations, hypothesis log, data audit, decisions log |
+| `reports/` | Writeup, methodology with pre-registrations and deviations, hypothesis log, data audit, decisions log, coach's manual |
 | `agents/`, `CLAUDE.md`, `CLAUDE-kaggle-nfl.md` | Working instructions for the AI assistant used on this project |
 
 ## Reproduce it
@@ -86,6 +93,10 @@ python scripts/run_h_d1.py
 python scripts/run_h_d1_diagnostics.py
 python scripts/run_h_e1.py
 python scripts/run_h_e1_diagnostics.py
+python scripts/run_h_f1.py
+python scripts/run_h_f1_diagnostics.py
+python scripts/run_coach_benchmarks.py
+python scripts/build_coach_manual.py
 python scripts/make_figures.py
 ```
 
