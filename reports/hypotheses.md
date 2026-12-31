@@ -195,6 +195,14 @@ distance, θ, time to 90% exit speed. All are derived from smoothed x/y, not fro
 | Results | 40 curve matched the player's own game curve better than chance (59.9th percentile [52.7, 67.0], Holm p = 0.009, n = 59); 54.4 after known factors. Pass-rush drill 50.4 (n = 76). The "fast start vs late build" signature was stable in games but unrelated to pressure. |
 | Final conclusion | **Partly supported:** some movement carries over from the 40, but it adds nothing clear beyond what teams know. |
 
+### H-H1: Stepwise regression and tier segmentation (exploratory comparison, notebook only)
+| Field | Entry |
+|---|---|
+| Hypothesis ID | H-H1 (2026-12-30; run after all other results; not preregistered) |
+| Research question | Would stepwise regression or tiers (thirds) change the main answer? |
+| Results | No tracking metric picked for pressure, pressure allowed, separation or YAC. Drill braking was picked for DL game burst (new-class R2 0.21; weight alone 0.20, weight and braking 0.26) and was the only one of 24 Combine tier comparisons to pass Holm (0.006). With weight, role, draft slot and the 40 removed: +0.17 [-0.10, +0.42], n = 61. |
+| Final conclusion | **Main answer unchanged.** Drill braking is a lead for a new class, not a finding. |
+
 ---
 
 ## Direction D: Lineman movement in games (follow-up, added 2026-12-30)
