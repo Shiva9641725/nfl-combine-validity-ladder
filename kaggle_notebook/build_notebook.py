@@ -24,7 +24,7 @@ SCRIPTS = ["scripts/build_parquet.py", "scripts/build_features.py", "scripts/run
            "scripts/run_h_c3.py", "scripts/build_lineman_game.py", "scripts/run_h_d1.py",
            "scripts/run_h_d1_diagnostics.py", "scripts/run_h_e1.py", "scripts/run_h_e1_diagnostics.py",
            "scripts/run_coach_benchmarks.py", "scripts/run_h_f1.py", "scripts/run_h_f1_diagnostics.py",
-           "scripts/run_h_g1.py", "scripts/run_h_g1_diagnostics.py",
+           "scripts/run_h_g1.py", "scripts/run_h_g1_diagnostics.py", "scripts/run_h_h1.py",
            "scripts/build_coach_manual.py", "scripts/make_figures.py"]
 
 cells: list[dict] = []
@@ -70,6 +70,7 @@ drill pace.
 - the follow-up on three kinds of defensive-line pressure;
 - the follow-up on receivers' burst and yards after the catch;
 - the follow-up on linemen's whole speed curves, Combine against games;
+- a comparison with stepwise regression and tier segmentation (in this notebook only);
 - the numbers behind the coach's manual;
 - the seven figures.
 
@@ -309,7 +310,32 @@ once stopwatch times, weight, role and draft slot are removed (not clearly), and
 code("%run scripts/run_h_g1_diagnostics.py")
 
 md("""
-### 5.10 Numbers behind the coach's manual
+### 5.10 H-H1 (exploratory comparison): would stepwise regression or tier segmentation change the answer?
+
+**Not pre-registered, and not in the writeup.** Requested after every other result was known.
+
+- **Stepwise regression:** known factors (40, 10-yard split, weight, draft slot) and tracking metrics compete. The best one enters
+  while p < 0.05, and any whose p rises above 0.10 is dropped. Missing values are filled with the training median.
+- **Fair test:** the choice is repeated from scratch on two draft classes and scored on the third. It is also repeated on 1,000
+  shuffled outcomes, because stepwise selection finds patterns in random data.
+- **Tier segmentation:** players are split into thirds on each metric, and the average NFL result is compared. The 24 Combine
+  comparisons are Holm-corrected together.
+""")
+code("%run scripts/run_h_h1.py")
+md("""
+**The main answer does not change.** Stepwise picked no Combine tracking metric for pressure, pressure allowed, separation or yards
+after the catch. On shuffled outcomes it still picked a tracking metric 9% to 30% of the time, so a single pick is weak evidence.
+
+**One lead, not a finding.** Linemen who braked harder before changing direction in drills had more burst in games. This was the only
+Combine tier comparison to pass. The link shrinks once weight and role are removed, is no longer clear once draft slot and the 40
+are also removed, and drill braking showed no clear link to pressure. It needs a new draft class.
+
+**Low game burst looks like the warning sign.** The bottom third had clearly less pressure than expected, while the middle and top
+thirds were about equal. Burst and pressure come from the same games here.
+""")
+
+md("""
+### 5.11 Numbers behind the coach's manual
 
 How much must a burst score change before a coach can trust it? This uses players who ran the same drill twice at the same
 Combine. The smallest change to trust is 1.96 x sqrt(2) x (noise in one rep) / sqrt(reps averaged), which assumes the
@@ -339,15 +365,16 @@ for f in sorted(Path("results/figures").glob("fig0*.png")):
 md("""
 ## 7. Results ledger
 
-Every headline number in the writeup, read back from the result files this notebook just wrote.
+Every headline number in the writeup, read back from the result files this notebook just wrote. Rows marked \"Notebook only\" are extra
+comparisons that are not in the writeup.
 """)
 code("""
 import json, pandas as pd
 R = {p.stem: json.loads(p.read_text()) for p in Path("results").glob("*.json")}
-mc, a3, a2, b1, c, c3, r1, d1, d1x, e1, f1, cb, g1, g1x = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
+mc, a3, a2, b1, c, c3, r1, d1, d1x, e1, f1, cb, g1, g1x, h1 = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
                                             "direction_c_results", "h_c3_results", "rung1_full_effort",
                                             "h_d1_results", "h_d1_diagnostics", "h_e1_results",
-                                            "h_f1_results", "coach_benchmarks", "h_g1_results", "h_g1_diagnostics"])
+                                            "h_f1_results", "coach_benchmarks", "h_g1_results", "h_g1_diagnostics", "h_h1_results"])
 ci = lambda v, k=1: f"[{v[0]*k:+.2f}, {v[1]*k:+.2f}]"
 rows = [
     ("1 Full effort", "WR route-drill top speed vs 40 (exploratory)", f"ρ = {r1['wr_route_vmax']['rho']:+.2f} {ci(r1['wr_route_vmax']['ci'])}", r1['wr_route_vmax']['n']),
@@ -378,6 +405,10 @@ rows = [
                        ("burst -> yacoe", "40 burst → YAC over expected (outcome too noisy)"), ("p98 -> yacoe", "40 P98 → YAC over expected (outcome too noisy; not trusted)"))],
     *[("Follow-up", f"H-G1 {label} curve → own NFL curve, percentile (chance 50)", f"{s['mean_percentile']:.1f} [{s['ci'][0]:.1f}, {s['ci'][1]:.1f}]; {plabel} = {s.get('p_holm', s['p_one_sided']):.3f}", s['n'])
       for label, s, plabel in (("DL 40", g1['primary']['f40 whole curve'], "Holm p"), ("DL 40, known factors removed", g1x['f40 without everything teams know'], "p"), ("DL pass-rush drill", g1['primary']['prd whole curve'], "Holm p"))],
+    *[("Notebook only", f"H-H1 stepwise, {k}: picked {', '.join(s['picked']) or 'nothing'}", f"R² {s['r2_same_players']:.2f} same players; {s['r2_new_class']:+.2f} new class", s['n']) for k, s in h1['stepwise'].items()],
+    *[("Notebook only", f"H-H1 tiers, {lab}: top minus bottom third", f"{s['top_minus_bottom']:+.2f} {ci(s['ci'])}; {plab} = {s.get('p_holm', s['p_two_sided']):.3f}", s['n'])
+      for lab, s, plab in (("DL drill braking → game burst (yd/s)", h1['tiers']['DL game burst (yd/s)']['drill braking'], "Holm p"),
+                           ("DL game burst → pressure (pct points)", h1['tiers']['DL pressure, with GAME burst allowed in']['GAME burst'], "p"))],
     ("Manual", "DL 40 burst: smallest change to trust, 4 reps each time (yd/s)", f"{cb['combine']['forty']['retest']['mdc95_by_reps']['4']:.2f}", cb['combine']['forty']['retest']['players']),
 ]
 pd.set_option("display.max_colwidth", 120)
@@ -413,6 +444,8 @@ md("""
   catch (exploratory).
 - **Follow-up: whole speed curves.** The 40 curve matched a lineman's own game curve better than chance, but not clearly once
   known factors were removed. The pass-rush drill curve did not match (exploratory).
+- **Comparison: stepwise regression and tiers** gave the same main answer (exploratory). Drill braking and game burst is a lead to
+  test on a new draft class, not a finding.
 - **For coaches:** track a lineman's burst against their own past scores. With four 40s each time, trust a change only if it is
   about 0.4 yd/s or more. Whether training burst adds pressure is untested.
 - **For teams:** none of these metrics is a validated reason to raise or lower a player's draft, trade or roster value.
