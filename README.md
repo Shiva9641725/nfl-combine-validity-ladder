@@ -101,6 +101,7 @@ python scripts/run_h_f1.py
 python scripts/run_h_f1_diagnostics.py
 python scripts/run_h_g1.py
 python scripts/run_h_g1_diagnostics.py
+python scripts/run_h_h1.py
 python scripts/run_coach_benchmarks.py
 python scripts/build_coach_manual.py
 python scripts/make_figures.py
