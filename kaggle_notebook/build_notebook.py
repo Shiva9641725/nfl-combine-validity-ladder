@@ -17,13 +17,14 @@ OUT = ROOT / "kaggle_notebook" / "combine-tracking-validity-ladder.ipynb"
 
 MODULES = ["src/io.py", "src/features/kinematics.py", "src/features/btg.py", "src/features/combine_btg.py",
            "src/features/game_routes.py", "src/features/burst.py", "src/features/drill_agility.py", "src/features/lineman_game.py",
-           "src/features/receiver_burst.py",
+           "src/features/receiver_burst.py", "src/features/speed_curves.py",
            "src/models/route_transfer.py", "src/viz/figures.py"]
 SCRIPTS = ["scripts/build_parquet.py", "scripts/build_features.py", "scripts/run_measurement_checks.py",
            "scripts/run_h_a3.py", "scripts/run_h_a2.py", "scripts/run_h_b1.py", "scripts/run_direction_c.py",
            "scripts/run_h_c3.py", "scripts/build_lineman_game.py", "scripts/run_h_d1.py",
            "scripts/run_h_d1_diagnostics.py", "scripts/run_h_e1.py", "scripts/run_h_e1_diagnostics.py",
            "scripts/run_coach_benchmarks.py", "scripts/run_h_f1.py", "scripts/run_h_f1_diagnostics.py",
+           "scripts/run_h_g1.py", "scripts/run_h_g1_diagnostics.py",
            "scripts/build_coach_manual.py", "scripts/make_figures.py"]
 
 cells: list[dict] = []
@@ -68,8 +69,9 @@ drill pace.
 - the follow-up on linemen's movement in games;
 - the follow-up on three kinds of defensive-line pressure;
 - the follow-up on receivers' burst and yards after the catch;
+- the follow-up on linemen's whole speed curves, Combine against games;
 - the numbers behind the coach's manual;
-- the six figures.
+- the seven figures.
 
 Every number in the writeup is printed here, and a ledger at the end lists them in one place.
 
@@ -127,8 +129,9 @@ md("""
 | `src/features/drill_agility.py` | Drill pace (path length / active time) and change-of-direction features for every drill. |
 | `src/features/lineman_game.py` | Linemen's movement on every regular-season play: top speed, and burst on pass rushes. |
 | `src/features/receiver_burst.py` | Receivers' burst and 98th-percentile (P98) acceleration, in the Combine and on NFL routes up to the throw. |
+| `src/features/speed_curves.py` | Linemen's speed over the first 1.5 s after they start moving, in the Combine and on NFL pass rushes. |
 | `src/models/route_transfer.py` | Route-matched transfer statistics: empirical-Bayes shrinkage, exact permutation tests, bootstrap. |
-| `src/viz/figures.py` | The six writeup figures (Okabe–Ito palette, checked for colour blindness). |
+| `src/viz/figures.py` | The seven writeup figures (Okabe–Ito palette, checked for colour blindness). |
 """)
 for m in MODULES:
     writefile(m)
@@ -288,7 +291,25 @@ this. Within the same Combine year, the link disappears. They also show that ave
 code("%run scripts/run_h_f1_diagnostics.py")
 
 md("""
-### 5.9 Numbers behind the coach's manual
+### 5.9 H-G1 (exploratory follow-up): does the whole speed curve say more than burst?
+
+**Not pre-registered.** Requested after the results above were known. The method was written down before any curve score was computed.
+
+- **Curves:** speed at 0.1 to 1.5 s after first reaching 1 yd/s, in the 40, the pass-rush drill and NFL pass rushes.
+- **Movement signatures:** the two main patterns of difference between players (functional principal components).
+- **Combine against games:** is a player's Combine curve closer to their own game curve than to other players' curves? Chance is
+  the 50th percentile.
+- **Six main tests,** Holm-corrected. Scores are interpreted only if their reliability is at least 0.4.
+""")
+code("%run scripts/run_h_g1.py")
+md("""
+The checks below were chosen **after** seeing the result. The 40 curve matched better than chance, so they ask whether that survives
+once stopwatch times, weight, role and draft slot are removed (not clearly), and whether one draft class drives it (no).
+""")
+code("%run scripts/run_h_g1_diagnostics.py")
+
+md("""
+### 5.10 Numbers behind the coach's manual
 
 How much must a burst score change before a coach can trust it? This uses players who ran the same drill twice at the same
 Combine. The smallest change to trust is 1.96 x sqrt(2) x (noise in one rep) / sqrt(reps averaged), which assumes the
@@ -323,10 +344,10 @@ Every headline number in the writeup, read back from the result files this noteb
 code("""
 import json, pandas as pd
 R = {p.stem: json.loads(p.read_text()) for p in Path("results").glob("*.json")}
-mc, a3, a2, b1, c, c3, r1, d1, d1x, e1, f1, cb = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
+mc, a3, a2, b1, c, c3, r1, d1, d1x, e1, f1, cb, g1, g1x = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
                                             "direction_c_results", "h_c3_results", "rung1_full_effort",
                                             "h_d1_results", "h_d1_diagnostics", "h_e1_results",
-                                            "h_f1_results", "coach_benchmarks"])
+                                            "h_f1_results", "coach_benchmarks", "h_g1_results", "h_g1_diagnostics"])
 ci = lambda v, k=1: f"[{v[0]*k:+.2f}, {v[1]*k:+.2f}]"
 rows = [
     ("1 Full effort", "WR route-drill top speed vs 40 (exploratory)", f"ρ = {r1['wr_route_vmax']['rho']:+.2f} {ci(r1['wr_route_vmax']['ci'])}", r1['wr_route_vmax']['n']),
@@ -355,6 +376,8 @@ rows = [
     *[("Follow-up", f"H-F1 WR {label} (exploratory)", f"{f1['primary'][k]['yards_per_sd']:+.2f} yd per SD {ci(f1['primary'][k]['ci'])}; Holm p = {f1['primary'][k]['p_holm']:.2f}", f1['primary'][k]['n'])
       for k, label in (("burst -> yac", "40 burst → YAC per catch"), ("p98 -> yac", "40 P98 acceleration → YAC per catch"),
                        ("burst -> yacoe", "40 burst → YAC over expected (outcome too noisy)"), ("p98 -> yacoe", "40 P98 → YAC over expected (outcome too noisy; not trusted)"))],
+    *[("Follow-up", f"H-G1 {label} curve → own NFL curve, percentile (chance 50)", f"{s['mean_percentile']:.1f} [{s['ci'][0]:.1f}, {s['ci'][1]:.1f}]; {plabel} = {s.get('p_holm', s['p_one_sided']):.3f}", s['n'])
+      for label, s, plabel in (("DL 40", g1['primary']['f40 whole curve'], "Holm p"), ("DL 40, known factors removed", g1x['f40 without everything teams know'], "p"), ("DL pass-rush drill", g1['primary']['prd whole curve'], "Holm p"))],
     ("Manual", "DL 40 burst: smallest change to trust, 4 reps each time (yd/s)", f"{cb['combine']['forty']['retest']['mdc95_by_reps']['4']:.2f}", cb['combine']['forty']['retest']['players']),
 ]
 pd.set_option("display.max_colwidth", 120)
@@ -388,6 +411,8 @@ md("""
   pressure, quick pressure or unblocked pressure (exploratory).
 - **Follow-up: receivers after the catch.** Burst and P98 acceleration in the 40 showed no reliable link to yards after the
   catch (exploratory).
+- **Follow-up: whole speed curves.** The 40 curve matched a lineman's own game curve better than chance, but not clearly once
+  known factors were removed. The pass-rush drill curve did not match (exploratory).
 - **For coaches:** track a lineman's burst against their own past scores. With four 40s each time, trust a change only if it is
   about 0.4 yd/s or more. Whether training burst adds pressure is untested.
 - **For teams:** none of these metrics is a validated reason to raise or lower a player's draft, trade or roster value.
@@ -395,12 +420,15 @@ md("""
 ### Practical applications
 
 When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to
-tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking
-should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely
-reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL
-separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game
-performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
-player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
+tested peers. It is more reliable for defensive linemen than for offensive linemen.
+
+Do not treat wide receiver route-drill tracking as evidence of game speed or separation. Drill speed barely tracked sprint
+speed, likely because receivers run the drills at a controlled pace. Speed kept through breaks showed no detectable link to
+NFL separation on matching routes.
+
+None of the Combine metrics we tested detectably improved predictions of NFL game performance beyond draft slot, weight and
+stopwatch times. They are not a validated basis for player valuation or trades. Our samples are small, so modest effects are
+still possible.
 
 All results are observational associations. The full discussion and limitations are in the writeup.
 
