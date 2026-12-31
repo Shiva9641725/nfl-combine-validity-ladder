@@ -299,3 +299,45 @@ def fig_dl_game_burst() -> Path:
     fig.suptitle("Defensive linemen with more burst in games create more pressure, but the Combine drill does not show who they are",
                  x=0.07, ha="left", fontsize=13, fontweight="bold", y=1.06)
     return _save(fig, "fig06_dl_game_burst_and_pressure")
+
+
+# ---------------------------------------------------------------- fig 7: whole speed curves, Combine vs game
+def fig_dl_speed_curves() -> Path:
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_h_g1 import COLS, GRID, MIN_RUSH, basis, centred, player_mean
+    from src import io
+    res = json.loads((RES / "h_g1_results.json").read_text()); diag = json.loads((RES / "h_g1_diagnostics.json").read_text())
+    comb = centred(pl.read_parquet(io.interim_dir() / "dl_curves_combine.parquet"), ["drill", "draft_year"])
+    game = centred(pl.read_parquet(io.interim_dir() / "dl_curves_game.parquet"), ["lined_up_position"])
+    means = {d: player_mean(comb.filter(pl.col("drill") == d)) for d in ("f40", "prd")} | {"game": player_mean(game, MIN_RUSH)}
+    v, _ = basis(means)
+    ids = means["f40"].index.intersection(means["game"].index)
+    level = means["f40"].loc[ids, COLS].to_numpy() @ v[0]
+    lo, hi = np.quantile(level, [1 / 3, 2 / 3])
+    groups = [(level >= hi, BLUE, "fastest third in the 40"), (level <= lo, ORANGE, "slowest third in the 40")]
+    fig = plt.figure(figsize=(16.5, 4.9))
+    axes = [fig.add_axes(b) for b in ([0.05, 0.13, 0.25, 0.72], [0.355, 0.13, 0.25, 0.72], [0.765, 0.13, 0.225, 0.72])]
+    for ax, k, title in ((axes[0], "f40", "At the Combine: the 40-yard dash"), (axes[1], "game", "The same players, NFL pass rushes")):
+        a = means[k].loc[ids, COLS].to_numpy() + np.array(res["mean_curves"][k])
+        for keep, col, lab in groups:
+            y = a[keep].mean(0)
+            ax.plot(GRID, y, color=col, lw=2.6)
+            up = col == BLUE
+            ax.annotate(f"{lab}\n({y[-1]:.1f} yd/s at 1.5 s)", (GRID[-1], y[-1]), xytext=(0, 14 if k == "game" else 8) if up else (0, -34 if k == "game" else -84), textcoords="offset points",
+                        ha="right", fontsize=9.5, color=INK)
+        ax.set_title(title, fontsize=11.5); ax.set_xlabel("time after the player starts moving (s)"); ax.set_ylabel("speed (yd/s)")
+        ax.set_xlim(0, 1.55); ax.set_ylim(0, 9.4)
+    ax = axes[2]
+    rows = [("The 40", res["primary"]["f40 whole curve"]), ("The 40, after removing\nwhat teams know", diag["f40 without everything teams know"]),
+            ("Pass-rush drill", res["primary"]["prd whole curve"])]
+    ax.axvline(50, color=GREY, lw=1.2, ls=":"); ax.text(50, -0.62, "chance", ha="center", color=INK2, fontsize=9.5)
+    for i, (lab, r) in enumerate(rows):
+        ax.plot(r["ci"], [i, i], color=BLUE, lw=2); ax.plot(r["mean_percentile"], i, "o", ms=9, color=BLUE, mec="white", mew=1.2)
+        ax.text(r["mean_percentile"], i - 0.2, f"{r['mean_percentile']:.0f}% (n = {r['n']})", ha="center", fontsize=9.5)
+    ax.set_yticks(range(3), [r[0] for r in rows], color=INK); ax.set_ylim(2.5, -0.8); ax.set_xlim(35, 75); ax.grid(axis="y", visible=False)
+    ax.set_title("Does a player's Combine curve look\nlike their own game curve?", fontsize=11.5)
+    ax.set_xlabel("share of other players' game curves\nthat were a worse match (95% interval)")
+    fig.suptitle("The 40 speed curve carries over to NFL pass rushes a little, but mostly through what teams already know",
+                 x=0.05, ha="left", fontsize=13.5, fontweight="bold", y=1.04)
+    return _save(fig, "fig07_dl_speed_curves")
