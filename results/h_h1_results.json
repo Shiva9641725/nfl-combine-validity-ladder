@@ -1,0 +1,817 @@
+{
+ "status": "exploratory, requested after all other results",
+ "seed": 2027,
+ "p_enter": 0.05,
+ "p_remove": 0.1,
+ "stepwise": {
+  "DL pressure (pct points)": {
+   "n": 65,
+   "candidates": 10,
+   "picked": [
+    "draft slot"
+   ],
+   "r2_same_players": 0.1570956588,
+   "r2_new_class": 0.0384258275,
+   "r2_new_class_known_factors": -0.1024653714,
+   "picked_by_held_out_class": [
+    [],
+    [
+     "draft slot"
+    ],
+    [
+     "draft slot"
+    ]
+   ],
+   "shuffled": {
+    "picks_anything": 0.338,
+    "picks_tracking": 0.235,
+    "p_r2_this_large": 0.0609390609
+   }
+  },
+  "DL game burst (yd/s)": {
+   "n": 77,
+   "candidates": 10,
+   "picked": [
+    "drill braking",
+    "weight"
+   ],
+   "r2_same_players": 0.2688474712,
+   "r2_new_class": 0.211586657,
+   "r2_new_class_known_factors": 0.1096258172,
+   "picked_by_held_out_class": [
+    [
+     "drill braking"
+    ],
+    [
+     "drill braking"
+    ],
+    [
+     "weight",
+     "drill braking"
+    ]
+   ],
+   "shuffled": {
+    "picks_anything": 0.324,
+    "picks_tracking": 0.245,
+    "p_r2_this_large": 0.001998002
+   }
+  },
+  "OL pressure allowed (pct points)": {
+   "n": 66,
+   "candidates": 6,
+   "picked": [
+    "draft slot"
+   ],
+   "r2_same_players": 0.1249441559,
+   "r2_new_class": 0.0184345896,
+   "r2_new_class_known_factors": 0.1015396816,
+   "picked_by_held_out_class": [
+    [
+     "draft slot"
+    ],
+    [
+     "weight"
+    ],
+    [
+     "draft slot"
+    ]
+   ],
+   "shuffled": {
+    "picks_anything": 0.24,
+    "picks_tracking": 0.093,
+    "p_r2_this_large": 0.042957043
+   }
+  },
+  "WR separation (yd)": {
+   "n": 63,
+   "candidates": 9,
+   "picked": [
+    "weight"
+   ],
+   "r2_same_players": 0.3529250288,
+   "r2_new_class": 0.3590382423,
+   "r2_new_class_known_factors": 0.321565362,
+   "picked_by_held_out_class": [
+    [
+     "weight"
+    ],
+    [
+     "weight"
+    ],
+    [
+     "weight"
+    ]
+   ],
+   "shuffled": {
+    "picks_anything": 0.365,
+    "picks_tracking": 0.231,
+    "p_r2_this_large": 0.001998002
+   }
+  },
+  "WR yards after catch (yd)": {
+   "n": 46,
+   "candidates": 9,
+   "picked": [],
+   "r2_same_players": 0.0,
+   "r2_new_class": 0.0,
+   "r2_new_class_known_factors": -0.0506824916,
+   "picked_by_held_out_class": [
+    [],
+    [],
+    []
+   ],
+   "shuffled": {
+    "picks_anything": 0.359,
+    "picks_tracking": 0.219,
+    "p_r2_this_large": 1.0
+   }
+  },
+  "DL pressure, with GAME burst allowed in": {
+   "n": 65,
+   "candidates": 12,
+   "picked": [
+    "GAME burst",
+    "draft slot",
+    "weight"
+   ],
+   "r2_same_players": 0.350926017,
+   "r2_new_class": 0.0518074855,
+   "r2_new_class_known_factors": -0.1024653714,
+   "picked_by_held_out_class": [
+    [
+     "GAME burst",
+     "weight",
+     "10-yd split"
+    ],
+    [
+     "draft slot"
+    ],
+    [
+     "GAME burst",
+     "draft slot",
+     "weight"
+    ]
+   ],
+   "shuffled": {
+    "picks_anything": 0.376,
+    "picks_tracking": 0.298,
+    "p_r2_this_large": 0.001998002
+   }
+  }
+ },
+ "tiers": {
+  "DL pressure (pct points)": {
+   "drill pace": {
+    "n": 65,
+    "sizes": [
+     22,
+     21,
+     22
+    ],
+    "bottom": -0.6794427235,
+    "middle": -0.732641144,
+    "top": 0.1164116963,
+    "top_minus_bottom": 0.7958544198,
+    "ci": [
+     -0.5192978658,
+     2.1152825196
+    ],
+    "p_two_sided": 0.2171957011,
+    "p_holm": 1.0
+   },
+   "drill braking": {
+    "n": 65,
+    "sizes": [
+     22,
+     21,
+     22
+    ],
+    "bottom": -0.6460567627,
+    "middle": -0.3933135805,
+    "top": -0.2408778478,
+    "top_minus_bottom": 0.4051789149,
+    "ci": [
+     -0.8723230989,
+     1.640086054
+    ],
+    "p_two_sided": 0.520619845,
+    "p_holm": 1.0
+   },
+   "40 burst": {
+    "n": 49,
+    "sizes": [
+     17,
+     15,
+     17
+    ],
+    "bottom": -0.3771094631,
+    "middle": -0.2742638969,
+    "top": 0.2204631936,
+    "top_minus_bottom": 0.5975726567,
+    "ci": [
+     -0.8510086374,
+     2.0465890364
+    ],
+    "p_two_sided": 0.4526368408,
+    "p_holm": 1.0
+   },
+   "40 curve shape": {
+    "n": 49,
+    "sizes": [
+     17,
+     15,
+     17
+    ],
+    "bottom": 0.4829386343,
+    "middle": 0.2818297602,
+    "top": -1.1302557776,
+    "top_minus_bottom": -1.6131944119,
+    "ci": [
+     -3.168063887,
+     -0.020668761
+    ],
+    "p_two_sided": 0.0344913772,
+    "p_holm": 0.6898275431
+   },
+   "pass-rush-drill burst": {
+    "n": 64,
+    "sizes": [
+     22,
+     20,
+     22
+    ],
+    "bottom": -0.1063518381,
+    "middle": -0.5808364217,
+    "top": -0.7704000483,
+    "top_minus_bottom": -0.6640482102,
+    "ci": [
+     -1.8619676153,
+     0.5975729713
+    ],
+    "p_two_sided": 0.2969257686,
+    "p_holm": 1.0
+   },
+   "pass-rush-drill curve shape": {
+    "n": 64,
+    "sizes": [
+     22,
+     20,
+     22
+    ],
+    "bottom": -0.3777481293,
+    "middle": -1.0721843749,
+    "top": -0.0523237996,
+    "top_minus_bottom": 0.3254243297,
+    "ci": [
+     -1.0416193883,
+     1.6009861947
+    ],
+    "p_two_sided": 0.616095976,
+    "p_holm": 1.0
+   },
+   "earlier draft slot (known factor)": {
+    "n": 65,
+    "sizes": [
+     22,
+     21,
+     22
+    ],
+    "bottom": -1.034063921,
+    "middle": -0.4893459829,
+    "top": 0.2387966037,
+    "top_minus_bottom": 1.2728605248,
+    "ci": [
+     0.0139483119,
+     2.5857292003
+    ],
+    "p_two_sided": 0.0389902524
+   }
+  },
+  "DL game burst (yd/s)": {
+   "drill pace": {
+    "n": 77,
+    "sizes": [
+     26,
+     25,
+     26
+    ],
+    "bottom": -0.1091317116,
+    "middle": -0.0813210793,
+    "top": 0.0277589946,
+    "top_minus_bottom": 0.1368907063,
+    "ci": [
+     0.035802126,
+     0.232939607
+    ],
+    "p_two_sided": 0.0062484379,
+    "p_holm": 0.1374656336
+   },
+   "drill braking": {
+    "n": 77,
+    "sizes": [
+     26,
+     25,
+     26
+    ],
+    "bottom": -0.1609637589,
+    "middle": -0.024940142,
+    "top": 0.0253786021,
+    "top_minus_bottom": 0.186342361,
+    "ci": [
+     0.1017133985,
+     0.2695566386
+    ],
+    "p_two_sided": 0.0002499375,
+    "p_holm": 0.0059985004
+   },
+   "40 burst": {
+    "n": 59,
+    "sizes": [
+     20,
+     19,
+     20
+    ],
+    "bottom": -0.1442825768,
+    "middle": -0.0735607547,
+    "top": 0.0261046057,
+    "top_minus_bottom": 0.1703871825,
+    "ci": [
+     0.0604884525,
+     0.2725526516
+    ],
+    "p_two_sided": 0.0034991252,
+    "p_holm": 0.08047988
+   },
+   "40 curve shape": {
+    "n": 59,
+    "sizes": [
+     20,
+     19,
+     20
+    ],
+    "bottom": 0.0175102337,
+    "middle": -0.0791603315,
+    "top": -0.1303686068,
+    "top_minus_bottom": -0.1478788405,
+    "ci": [
+     -0.2651726106,
+     -0.0272876573
+    ],
+    "p_two_sided": 0.0144963759,
+    "p_holm": 0.304423894
+   },
+   "pass-rush-drill burst": {
+    "n": 76,
+    "sizes": [
+     26,
+     24,
+     26
+    ],
+    "bottom": -0.1066781388,
+    "middle": 0.0097610398,
+    "top": -0.0716715837,
+    "top_minus_bottom": 0.0350065551,
+    "ci": [
+     -0.0579537607,
+     0.129012168
+    ],
+    "p_two_sided": 0.4993751562,
+    "p_holm": 1.0
+   },
+   "pass-rush-drill curve shape": {
+    "n": 76,
+    "sizes": [
+     26,
+     24,
+     26
+    ],
+    "bottom": -0.0061630583,
+    "middle": -0.129866004,
+    "top": -0.0433001623,
+    "top_minus_bottom": -0.037137104,
+    "ci": [
+     -0.1294678731,
+     0.0575793916
+    ],
+    "p_two_sided": 0.4618845289,
+    "p_holm": 1.0
+   },
+   "earlier draft slot (known factor)": {
+    "n": 77,
+    "sizes": [
+     26,
+     25,
+     26
+    ],
+    "bottom": -0.0466225006,
+    "middle": -0.0824917632,
+    "top": -0.0336245587,
+    "top_minus_bottom": 0.0129979419,
+    "ci": [
+     -0.0758146938,
+     0.1065102104
+    ],
+    "p_two_sided": 0.807548113
+   }
+  },
+  "OL pressure allowed (pct points)": {
+   "drill pace": {
+    "n": 66,
+    "sizes": [
+     22,
+     22,
+     22
+    ],
+    "bottom": 0.3095435902,
+    "middle": 0.149926331,
+    "top": -0.0828624199,
+    "top_minus_bottom": -0.3924060101,
+    "ci": [
+     -1.147409784,
+     0.3139735596
+    ],
+    "p_two_sided": 0.3154211447,
+    "p_holm": 1.0
+   },
+   "drill braking": {
+    "n": 66,
+    "sizes": [
+     22,
+     22,
+     22
+    ],
+    "bottom": 0.4076828655,
+    "middle": 0.2195451782,
+    "top": -0.2506205424,
+    "top_minus_bottom": -0.658303408,
+    "ci": [
+     -1.4389986017,
+     0.1223281015
+    ],
+    "p_two_sided": 0.0884778805,
+    "p_holm": 1.0
+   },
+   "earlier draft slot (known factor)": {
+    "n": 66,
+    "sizes": [
+     22,
+     21,
+     23
+    ],
+    "bottom": 0.8021659489,
+    "middle": -0.0982066557,
+    "top": -0.3173889599,
+    "top_minus_bottom": -1.1195549088,
+    "ci": [
+     -1.7838211111,
+     -0.4811953424
+    ],
+    "p_two_sided": 0.0034991252
+   }
+  },
+  "WR separation (yd)": {
+   "drill pace": {
+    "n": 63,
+    "sizes": [
+     21,
+     21,
+     21
+    ],
+    "bottom": 0.0860426811,
+    "middle": -0.0237906274,
+    "top": -0.0041279917,
+    "top_minus_bottom": -0.0901706728,
+    "ci": [
+     -0.2175266838,
+     0.0289435207
+    ],
+    "p_two_sided": 0.1854536366,
+    "p_holm": 1.0
+   },
+   "drill braking": {
+    "n": 63,
+    "sizes": [
+     21,
+     21,
+     21
+    ],
+    "bottom": -0.0427152224,
+    "middle": 0.0632960906,
+    "top": 0.0375431937,
+    "top_minus_bottom": 0.0802584162,
+    "ci": [
+     -0.0180685916,
+     0.1786712289
+    ],
+    "p_two_sided": 0.2279430142,
+    "p_holm": 1.0
+   },
+   "40 burst": {
+    "n": 54,
+    "sizes": [
+     18,
+     18,
+     18
+    ],
+    "bottom": 0.0560213783,
+    "middle": 0.0317279349,
+    "top": 0.0086028366,
+    "top_minus_bottom": -0.0474185417,
+    "ci": [
+     -0.1921074004,
+     0.0849080672
+    ],
+    "p_two_sided": 0.535616096,
+    "p_holm": 1.0
+   },
+   "40 P98 acceleration": {
+    "n": 54,
+    "sizes": [
+     18,
+     18,
+     18
+    ],
+    "bottom": 0.0210187604,
+    "middle": 0.0937904051,
+    "top": -0.0184570158,
+    "top_minus_bottom": -0.0394757762,
+    "ci": [
+     -0.1546336741,
+     0.078859096
+    ],
+    "p_two_sided": 0.5906023494,
+    "p_holm": 1.0
+   },
+   "break speed retention": {
+    "n": 63,
+    "sizes": [
+     21,
+     21,
+     21
+    ],
+    "bottom": -0.0034620321,
+    "middle": 0.0443595176,
+    "top": 0.0172265764,
+    "top_minus_bottom": 0.0206886085,
+    "ci": [
+     -0.1113404086,
+     0.1649796576
+    ],
+    "p_two_sided": 0.7635591102,
+    "p_holm": 1.0
+   },
+   "earlier draft slot (known factor)": {
+    "n": 63,
+    "sizes": [
+     21,
+     21,
+     21
+    ],
+    "bottom": 0.0343686405,
+    "middle": 0.0896438185,
+    "top": -0.0658883971,
+    "top_minus_bottom": -0.1002570376,
+    "ci": [
+     -0.1992745402,
+     -0.0005570308
+    ],
+    "p_two_sided": 0.1342164459
+   }
+  },
+  "WR yards after catch (yd)": {
+   "drill pace": {
+    "n": 46,
+    "sizes": [
+     16,
+     14,
+     16
+    ],
+    "bottom": 4.2376444571,
+    "middle": 4.585460646,
+    "top": 4.580463846,
+    "top_minus_bottom": 0.3428193889,
+    "ci": [
+     -0.3225641153,
+     0.9635051981
+    ],
+    "p_two_sided": 0.3909022744,
+    "p_holm": 1.0
+   },
+   "drill braking": {
+    "n": 46,
+    "sizes": [
+     16,
+     14,
+     16
+    ],
+    "bottom": 4.4917409962,
+    "middle": 4.1761532803,
+    "top": 4.6845112519,
+    "top_minus_bottom": 0.1927702556,
+    "ci": [
+     -0.6215328057,
+     0.9966843051
+    ],
+    "p_two_sided": 0.6373406648,
+    "p_holm": 1.0
+   },
+   "40 burst": {
+    "n": 38,
+    "sizes": [
+     13,
+     12,
+     13
+    ],
+    "bottom": 4.4561350588,
+    "middle": 4.6752119675,
+    "top": 4.2288438223,
+    "top_minus_bottom": -0.2272912365,
+    "ci": [
+     -0.9578535348,
+     0.4925298232
+    ],
+    "p_two_sided": 0.6430892277,
+    "p_holm": 1.0
+   },
+   "40 P98 acceleration": {
+    "n": 38,
+    "sizes": [
+     13,
+     12,
+     13
+    ],
+    "bottom": 4.6116805705,
+    "middle": 4.2755664754,
+    "top": 4.4422018418,
+    "top_minus_bottom": -0.1694787287,
+    "ci": [
+     -1.0079043062,
+     0.6050017955
+    ],
+    "p_two_sided": 0.7325668583,
+    "p_holm": 1.0
+   },
+   "break speed retention": {
+    "n": 46,
+    "sizes": [
+     16,
+     14,
+     16
+    ],
+    "bottom": 4.0303501196,
+    "middle": 4.8564830115,
+    "top": 4.5506136137,
+    "top_minus_bottom": 0.5202634941,
+    "ci": [
+     -0.1591898628,
+     1.1990728501
+    ],
+    "p_two_sided": 0.2029492627,
+    "p_holm": 1.0
+   },
+   "earlier draft slot (known factor)": {
+    "n": 46,
+    "sizes": [
+     16,
+     14,
+     16
+    ],
+    "bottom": 4.2777831218,
+    "middle": 4.5416469394,
+    "top": 4.5786621745,
+    "top_minus_bottom": 0.3008790527,
+    "ci": [
+     -0.4210489556,
+     1.0369611088
+    ],
+    "p_two_sided": 0.4601349663
+   }
+  },
+  "DL pressure, with GAME burst allowed in": {
+   "GAME burst": {
+    "n": 65,
+    "sizes": [
+     22,
+     21,
+     22
+    ],
+    "bottom": -1.5468513081,
+    "middle": 0.0918280185,
+    "top": 0.1968269895,
+    "top_minus_bottom": 1.7436782976,
+    "ci": [
+     0.5172738219,
+     3.0160031029
+    ],
+    "p_two_sided": 0.0034991252
+   }
+  }
+ },
+ "combine_tier_tests": 24,
+ "combine_tiers_passing_holm": 1,
+ "braking_check": {
+  "no controls": {
+   "x": "cod_decel_c",
+   "y": "game_burst",
+   "n": 77,
+   "rho": 0.477653925,
+   "ci": [
+    0.2806883879,
+    0.6331931129
+   ],
+   "p_one_sided": 5.5957e-06
+  },
+  "weight and role": {
+   "n": 77,
+   "controls": [
+    "weight_z",
+    "edge_share"
+   ],
+   "rho": 0.2610641097,
+   "ci": [
+    0.0374096623,
+    0.45437799
+   ],
+   "p_two_sided": 0.0236792325
+  },
+  "weight, role and draft slot": {
+   "n": 77,
+   "controls": [
+    "weight_z",
+    "edge_share",
+    "log_pick"
+   ],
+   "rho": 0.2385275107,
+   "ci": [
+    0.0057325107,
+    0.4542240975
+   ],
+   "p_two_sided": 0.0406972672
+  },
+  "weight, role, draft slot and 40": {
+   "n": 61,
+   "controls": [
+    "weight_z",
+    "edge_share",
+    "log_pick",
+    "forty_z"
+   ],
+   "rho": 0.1738385261,
+   "ci": [
+    -0.0971298245,
+    0.4217771881
+   ],
+   "p_two_sided": 0.1959254512
+  },
+  "by class": {
+   "2023": {
+    "x": "cod_decel_c",
+    "y": "game_burst",
+    "n": 29,
+    "rho": 0.4610837438,
+    "ci": [
+     0.116550988,
+     0.718846269
+    ],
+    "p_one_sided": 0.0059107556
+   },
+   "2024": {
+    "x": "cod_decel_c",
+    "y": "game_burst",
+    "n": 25,
+    "rho": 0.3515384615,
+    "ci": [
+     -0.0478440368,
+     0.6743049545
+    ],
+    "p_one_sided": 0.0424264122
+   },
+   "2025": {
+    "x": "cod_decel_c",
+    "y": "game_burst",
+    "n": 23,
+    "rho": 0.5622529644,
+    "ci": [
+     0.1699679044,
+     0.8132320143
+    ],
+    "p_one_sided": 0.0026151981
+   }
+  },
+  "pressure instead of game burst": {
+   "x": "cod_decel_c",
+   "y": "poe",
+   "n": 65,
+   "rho": 0.088548951,
+   "ci": [
+    -0.1450893483,
+    0.307969765
+   ],
+   "p_one_sided": 0.2415167022
+  },
+  "new_class_r2": {
+   "weight": 0.1980853486,
+   "weight and braking": 0.2631466613
+  }
+ }
+}
