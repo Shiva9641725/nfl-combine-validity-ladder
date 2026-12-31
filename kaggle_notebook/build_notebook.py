@@ -17,12 +17,14 @@ OUT = ROOT / "kaggle_notebook" / "combine-tracking-validity-ladder.ipynb"
 
 MODULES = ["src/io.py", "src/features/kinematics.py", "src/features/btg.py", "src/features/combine_btg.py",
            "src/features/game_routes.py", "src/features/burst.py", "src/features/drill_agility.py", "src/features/lineman_game.py",
+           "src/features/receiver_burst.py",
            "src/models/route_transfer.py", "src/viz/figures.py"]
 SCRIPTS = ["scripts/build_parquet.py", "scripts/build_features.py", "scripts/run_measurement_checks.py",
            "scripts/run_h_a3.py", "scripts/run_h_a2.py", "scripts/run_h_b1.py", "scripts/run_direction_c.py",
            "scripts/run_h_c3.py", "scripts/build_lineman_game.py", "scripts/run_h_d1.py",
            "scripts/run_h_d1_diagnostics.py", "scripts/run_h_e1.py", "scripts/run_h_e1_diagnostics.py",
-           "scripts/make_figures.py"]
+           "scripts/run_coach_benchmarks.py", "scripts/run_h_f1.py", "scripts/run_h_f1_diagnostics.py",
+           "scripts/build_coach_manual.py", "scripts/make_figures.py"]
 
 cells: list[dict] = []
 
@@ -65,6 +67,8 @@ drill pace.
 - the seven original pre-registered Combine → NFL tests;
 - the follow-up on linemen's movement in games;
 - the follow-up on three kinds of defensive-line pressure;
+- the follow-up on receivers' burst and yards after the catch;
+- the numbers behind the coach's manual;
 - the six figures.
 
 Every number in the writeup is printed here, and a ledger at the end lists them in one place.
@@ -78,7 +82,7 @@ Every number in the writeup is printed here, and a ledger at the end lists them 
   Each test section below says what was fixed in advance.
 - Only aggregates are printed. The converted data is cached in a temporary folder and is not part of this
   notebook's output.
-- Runtime: about 6 minutes end to end on a desktop CPU. Allow more on a Kaggle CPU session. The
+- Runtime: usually 10 to 20 minutes on a Kaggle CPU session. The
   longest steps are the CSV → Parquet conversion, the in-game break extraction and the lineman plays.
 - Two independent runs from the raw CSVs reproduce every number in `results/*.json` exactly.
 """)
@@ -94,7 +98,7 @@ os.chdir(WORK)
 if WORK == Path("/kaggle/working"):
     # Cache converted competition data outside the notebook output, so it is never published with it.
     os.environ["NFL_INTERIM_DIR"] = "/tmp/nfl_interim"
-for d in ["src/features", "src/models", "src/viz", "scripts", "results/figures"]:
+for d in ["src/features", "src/models", "src/viz", "scripts", "results/figures", "reports"]:
     Path(d).mkdir(parents=True, exist_ok=True)
 for pkg in ["src", "src/features", "src/models", "src/viz"]:
     Path(pkg, "__init__.py").touch()
@@ -122,6 +126,7 @@ md("""
 | `src/features/burst.py` | DL first-step burst: speed 1.0 s after first reaching 1 yd/s. |
 | `src/features/drill_agility.py` | Drill pace (path length / active time) and change-of-direction features for every drill. |
 | `src/features/lineman_game.py` | Linemen's movement on every regular-season play: top speed, and burst on pass rushes. |
+| `src/features/receiver_burst.py` | Receivers' burst and 98th-percentile (P98) acceleration, in the Combine and on NFL routes up to the throw. |
 | `src/models/route_transfer.py` | Route-matched transfer statistics: empirical-Bayes shrinkage, exact permutation tests, bootstrap. |
 | `src/viz/figures.py` | The six writeup figures (Okabe–Ito palette, checked for colour blindness). |
 """)
@@ -264,6 +269,40 @@ lines up on the edge, so its high held-out R² is not real predictive power. It 
 code("%run scripts/run_h_e1_diagnostics.py")
 
 md("""
+### 5.8 H-F1 (exploratory follow-up): do receivers' burst and P98 acceleration go with yards after the catch?
+
+**Not pre-registered.** Requested after the results above were known. The method was written down before any association with
+yards after the catch (YAC) was computed.
+
+- **Combine scores (tracked 40):** burst, and P98 acceleration (the 98th percentile of along-path acceleration in a run).
+- **NFL outcomes:** YAC per catch, and YAC over expected. Players with at least 20 regular-season catches.
+- **Tests:** two scores by two outcomes, Holm-corrected, with the same model and held-out check as H-C3.
+- **Rule set in advance:** if an outcome's split-half r is below 0.4, a null means "too noisy to tell".
+""")
+code("%run scripts/run_h_f1.py")
+md("""
+**One test passed, and we do not trust it.** P98 acceleration passed against YAC over expected, but that outcome does not repeat
+(split-half r = 0.05) and shrinkage left almost no difference between players. The checks below were chosen **after** seeing
+this. Within the same Combine year, the link disappears. They also show that average burst scores differ between Combine years.
+""")
+code("%run scripts/run_h_f1_diagnostics.py")
+
+md("""
+### 5.9 Numbers behind the coach's manual
+
+How much must a burst score change before a coach can trust it? This uses players who ran the same drill twice at the same
+Combine. The smallest change to trust is 1.96 x sqrt(2) x (noise in one rep) / sqrt(reps averaged), which assumes the
+noise in each rep is independent. Tests weeks apart may vary more.
+
+The manual is on GitHub: [Burst: A Coach's Manual (PDF)](https://github.com/Shiva9641725/nfl-combine-validity-ladder/blob/main/reports/coach_manual.pdf).
+The last line below rebuilds it as `reports/coach_manual.html` from these results.
+""")
+code("""
+%run scripts/run_coach_benchmarks.py
+%run scripts/build_coach_manual.py
+""")
+
+md("""
 ## 6. Figures
 
 Built from the cached features and the `results/*.json` files written above. Nothing is typed in except
@@ -284,9 +323,10 @@ Every headline number in the writeup, read back from the result files this noteb
 code("""
 import json, pandas as pd
 R = {p.stem: json.loads(p.read_text()) for p in Path("results").glob("*.json")}
-mc, a3, a2, b1, c, c3, r1, d1, d1x, e1 = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
+mc, a3, a2, b1, c, c3, r1, d1, d1x, e1, f1, cb = (R[k] for k in ["measurement_checks", "h_a3_results", "h_a2_results", "h_b1_results",
                                             "direction_c_results", "h_c3_results", "rung1_full_effort",
-                                            "h_d1_results", "h_d1_diagnostics", "h_e1_results"])
+                                            "h_d1_results", "h_d1_diagnostics", "h_e1_results",
+                                            "h_f1_results", "coach_benchmarks"])
 ci = lambda v, k=1: f"[{v[0]*k:+.2f}, {v[1]*k:+.2f}]"
 rows = [
     ("1 Full effort", "WR route-drill top speed vs 40 (exploratory)", f"ρ = {r1['wr_route_vmax']['rho']:+.2f} {ci(r1['wr_route_vmax']['ci'])}", r1['wr_route_vmax']['n']),
@@ -312,6 +352,10 @@ rows = [
     ("Follow-up", "  burst and pressure from different games (two ways)", " / ".join(f"{s['rho']:+.2f} {ci(s['ci'])}" for s in d1x['split_games'].values()), d1x['split_games']['burst_odd_vs_pressure_even']['n']),
     *[("Follow-up", f"H-E1 DL pace → {label} (exploratory)", f"{s['beta_per_sd']:+.3f} [{s['ci'][0]:+.3f}, {s['ci'][1]:+.3f}] {s['unit']} per SD; Holm p = {s['p_holm_3']:.2f}", s['n'])
       for label, s in ((lab, e1['pace'][k]['primary']) for k, lab in (("time", "time to pressure"), ("quick", "quick-pressure rate"), ("unblocked", "unblocked-pressure rate")))],
+    *[("Follow-up", f"H-F1 WR {label} (exploratory)", f"{f1['primary'][k]['yards_per_sd']:+.2f} yd per SD {ci(f1['primary'][k]['ci'])}; Holm p = {f1['primary'][k]['p_holm']:.2f}", f1['primary'][k]['n'])
+      for k, label in (("burst -> yac", "40 burst → YAC per catch"), ("p98 -> yac", "40 P98 acceleration → YAC per catch"),
+                       ("burst -> yacoe", "40 burst → YAC over expected (outcome too noisy)"), ("p98 -> yacoe", "40 P98 → YAC over expected (outcome too noisy; not trusted)"))],
+    ("Manual", "DL 40 burst: smallest change to trust, 4 reps each time (yd/s)", f"{cb['combine']['forty']['retest']['mdc95_by_reps']['4']:.2f}", cb['combine']['forty']['retest']['players']),
 ]
 pd.set_option("display.max_colwidth", 120)
 display(pd.DataFrame(rows, columns=["Rung", "Quantity", "Estimate [95% CI]", "n"]))
@@ -324,7 +368,7 @@ for f in Path("results/figures").glob("*.svg"):
 if WORK == Path("/kaggle/working"):
     data_files = [str(f) for ext in ("*.csv", "*.parquet") for f in WORK.rglob(ext)]
     assert not data_files, f"competition data found in the output folder: {data_files}"
-print("output files:", sorted(str(f.relative_to(WORK)) for f in Path(WORK, "results").rglob("*") if f.is_file()))
+print("output files:", sorted(str(f.relative_to(WORK)) for d in ("results", "reports") for f in Path(WORK, d).rglob("*") if f.is_file()))
 """)
 
 md("""
@@ -342,6 +386,10 @@ md("""
   pass-rush drill does not show who has it.
 - **Follow-up: the kind of pressure does not change the result.** Drill pace showed no detectable link to time to
   pressure, quick pressure or unblocked pressure (exploratory).
+- **Follow-up: receivers after the catch.** Burst and P98 acceleration in the 40 showed no reliable link to yards after the
+  catch (exploratory).
+- **For coaches:** track a lineman's burst against their own past scores. With four 40s each time, trust a change only if it is
+  about 0.4 yd/s or more. Whether training burst adds pressure is untested.
 - **For teams:** none of these metrics is a validated reason to raise or lower a player's draft, trade or roster value.
 
 ### Practical applications
