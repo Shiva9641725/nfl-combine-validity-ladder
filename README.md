@@ -44,12 +44,15 @@ effects.
 ## Practical applications
 
 When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to
-tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking
-should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely
-reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL
-separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game
-performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for
-player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
+tested peers. It is more reliable for defensive linemen than for offensive linemen.
+
+Do not treat wide receiver route-drill tracking as evidence of game speed or separation. Drill speed barely tracked sprint
+speed, likely because receivers run the drills at a controlled pace. Speed kept through breaks showed no detectable link to
+NFL separation on matching routes.
+
+None of the Combine metrics we tested detectably improved predictions of NFL game performance beyond draft slot, weight and
+stopwatch times. They are not a validated basis for player valuation or trades. Our samples are small, so modest effects are
+still possible.
 
 ### Coach's manual
 
