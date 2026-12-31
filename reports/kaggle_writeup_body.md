@@ -11,7 +11,7 @@ We built tracking metrics for three drill families: wide receiver route breaks, 
 3. **Valid?** Does it agree with an established test of the same trait?
 4. **Transfers?** Does it predict regular-season NFL play *beyond* the stopwatch, weight and draft slot?
 
-We call this the **validity ladder**. Figure 1 shows where each drill family stops. A metric can pass the early checks and still fail to predict games. Defensive line drill pace did just that: it agreed with 3-cone and shuttle times (ρ = −0.66) but showed no detectable link to pressure.
+We call this the **validity ladder**. Figure 1 shows where each drill family stops.
 
 ![Drill families against four rungs. WR route drills fail 1, 2 and 4. DL burst fails only 4. Big-man drill pace is partial on 2, fails 4.](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F33947618%2F8065100faed171b2b908a32e8f65bfbf%2Ffig01_validity_ladder.png?generation=1798663611981929&alt=media)
 
@@ -89,6 +89,7 @@ Receivers' top speed in route drills barely tracked the 40 (ρ = −0.09, n = 97
 - **DL burst and get-off:** One standard deviation more burst went with a get-off 8 ms slower (interval 23 ms faster to 39 ms slower, n = 65). Adding burst made predictions for a new class worse (ΔR² = −0.14).
 - **Drill pace and pressure:** One standard deviation more pace went with +0.12 points of pressure rate for DL (interval −0.53 to +0.76, corrected p = 0.72, n = 51) and +0.13 points of pressure allowed for OL (interval −0.25 to +0.51, corrected p = 0.75, n = 53).
 - **Other kinds of pressure:** In an exploratory follow-up, DL drill pace also showed no detectable link to time to pressure, quick pressure or unblocked pressure (corrected p = 0.76 for each, n = 51).
+- **Yards after the catch:** Receivers' burst and peak acceleration in the 40 showed no reliable link (exploratory, n = 38). One of four tests passed, but its outcome was too noisy to trust.
 - **Known factors did no better:** The 40, weight and draft slot did not predict pressure in a new class either (R² ≤ 0).
 
 ### 4.4 Follow-up: burst in games goes with pressure
@@ -107,9 +108,9 @@ After seeing these results, we added one analysis of 132,819 regular-season line
 
 When a lineman has no 3-cone or shuttle time, teams can use Combine drill pace as a rough estimate of agility relative to tested peers, with more confidence for defensive linemen than for offensive linemen. Wide receiver route-drill tracking should not be treated as evidence of game speed or separation, because drill speed barely tracked sprint speed, likely reflecting a controlled pace, and speed retained through wide receiver route breaks showed no detectable link to NFL separation on matching routes. None of the tested Combine metrics showed detectable added value for predicting NFL game performance beyond known factors such as draft slot, weight, and stopwatch times, so they are not a validated basis for player valuation or trade decisions, although small samples mean modest effects cannot be ruled out.
 
-### Trades and roster decisions: defensive linemen
+### Coach's manual
 
-Neither Combine first-step burst nor drill pace is a validated reason to trade for, move or keep a current player (section 4.3). We did not study trades or roster moves directly.
+Our [six-page manual](https://github.com/Shiva9641725/nfl-combine-validity-ladder/blob/main/reports/coach_manual.pdf) shows coaches how to test, train and track burst. With four 40s before and after training, trust a lineman's change only at about 0.4 yd/s or more. Whether the training adds pressure is untested.
 
 ### Evidence that supports action
 
@@ -122,10 +123,10 @@ Neither Combine first-step burst nor drill pace is a validated reason to trade f
 
 ## 6. Limitations and what they mean for decisions
 
-- **Small samples:** NFL tests had 51–76 players and could miss modest effects (standardized effects below roughly 0.25–0.3). Players with few snaps were excluded, so do not extend the results to them.
-- **Observational data:** These are associations. They do not show that training a drill trait would improve play.
+- **Small samples:** NFL tests had 38–76 players and could miss modest effects (standardized effects below roughly 0.25–0.35). Players with few snaps were excluded, so do not extend the results to them.
+- **Observational data:** These are associations. They do not show that training a drill trait would improve play. We did not study trades directly.
 - **Inconclusive receiver test:** The comparison of drill and game movement failed its own validity check, so it supports no conclusion either way.
-- **Timing of analyses:** The original NFL tests were pre-registered. The ladder, the game-burst analysis and the extra pressure tests came after those results.
+- **Timing of analyses:** The original NFL tests were pre-registered. The ladder, the game-burst analysis and the extra pressure and receiver tests came after those results.
 - **What the data cannot show:** Recordings began mid-motion, missing true stance-to-move quickness. Full effort is inferred from speed, not observed.
 
 **Next steps:** Repeat the checks and the game-burst analysis on the 2026 class, and test one full-speed rep per receiver route if a future Combine records them.

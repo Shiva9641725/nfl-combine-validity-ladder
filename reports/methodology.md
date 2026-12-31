@@ -438,3 +438,61 @@ shrinkage for rates, leave-one-draft-class-out check, all five sensitivity check
 - **Deviation:** HC3 intervals are computed without a leverage-1 player where one exists (200+ rushes only).
 
 Full report: reports/pressure_outcomes_followup.md.
+
+## 8. Follow-up specification: H-F1, receiver burst and yards after the catch (written 2026-12-30, before any association with YAC was computed)
+
+**Status: exploratory follow-up, requested by the user after all earlier results were known.** Only outcome-only facts had been
+seen: 4,098 regular-season catches by the WR cohort, mean YAC 4.6 yd (SD 6.5, median 2), and catch counts per player.
+
+### 8.1 Question
+Do receivers with more burst or higher P98 acceleration in the tracked 40 gain more yards after the catch in NFL games?
+
+### 8.2 Predictors (Combine 10 Hz tracking, 40-yard dash, mean over a player's reps)
+- **Burst:** speed 1.0 s after first reaching 1 yd/s (same definition as DL).
+- **P98 acceleration:** 98th percentile over the rep's frames of along-path acceleration (yd/s^2) from smoothed x/y. A 40 has
+  about 50 frames, so P98 sits between the highest and second-highest frame; it is a steadier version of the peak.
+- The 40 is primary because receivers do not run route drills at full speed (section 4.1 of the writeup).
+
+### 8.3 Outcomes (REG, not nullified, `yards_after_catch` not null; players with >= 20 catches)
+- **YAC per catch**, and **YAC over expected** (`yards_after_catch` - `expected_yards_after_catch`, catches with both).
+- Both use the project's normal shrinkage (`eb_shrink`).
+
+### 8.4 Primary tests
+Two predictors x two outcomes = four one-sided tests (expected sign +), Holm across the four. OLS with HC3 and the lineman controls
+(40 time, weight, draft pick, undrafted, class); leave-one-draft-class-out R2 change. Spearman rho without controls is shown beside them.
+
+### 8.5 Measurement checks
+Same-player repeatability of both predictors (ICC, two reps); agreement with the 10-yd split; odd/even-catch reliability of each
+outcome. **If an outcome's split-half r is below 0.4, a null is read as "too noisy to tell", not as "no link".**
+
+### 8.6 Secondary
+- Game versions on route plays, from the snap to the throw only (so they cannot include the run after the catch): burst and P98
+  acceleration, players not in motion at the snap, adjusted for alignment x route, >= 100 routes.
+- Combine to game: 40 burst vs game burst; 40 P98 vs game P98 (Holm across two).
+- Game burst and game P98 vs both outcomes (BH across four; exploratory).
+- Sensitivity: >= 10 and >= 30 catches; no 40-time control; unshrunk outcome; YAC capped at 20 yd; device `a` instead of ours;
+  P98 from route drills and gauntlet (z within drill and year).
+
+### 8.7 Limits stated in advance
+Few players (about 41 with every control), YAC is noisy and depends on scheme, throw and blocking, and receivers with few catches are left out.
+
+### 8.8 Result (2026-12-30)
+- **YAC per catch: null.** Burst +0.01 yd per SD [-0.42, +0.44]; P98 +0.14 [-0.25, +0.54]; n = 38, Holm p = 0.71 for both. Held-out R2
+  change -0.09 and -0.03. The outcome is reasonably repeatable (split-half r = 0.54), so its noise does not explain the null.
+- **YAC over expected: not interpretable.** Split-half r = 0.05, below the 0.4 gate. Burst: Holm p = 0.71. **P98 passed the registered test
+  (Holm p = 0.039), but this is not credible:** shrinkage removed all between-player spread (SD about 0), rho = -0.05, and held-out R2 fell by 0.13.
+- **The predictors are weak for receivers:** same-day ICC 0.18 (burst) and 0.22 (P98), against 0.72-0.83 for DL burst in the 40 (first two valid
+  reps by either rule); no clear agreement with the 10-yd split (rho -0.15, -0.11).
+- **Combine to game: null.** Burst rho +0.12 [-0.15, +0.39]; P98 +0.07 [-0.22, +0.35]; n = 53.
+- **Game measures are stable** (split-half 0.81 and 0.96) but none is clearly linked to YAC (all q >= 0.14).
+- **Deviation:** reps with no valid burst were also dropped for P98, so those tests have n = 38 rather than 41. 8.9 uses all 41.
+
+### 8.9 Checks chosen after seeing 8.8 (scripts/run_h_f1_diagnostics.py)
+- Within Combine year and with all 41 players, unshrunk P98 vs YAC over expected is -0.03 yd [-0.35, +0.29]: the "pass" disappears.
+- Slow tracking drift before the start triggers the 1 yd/s clock early in some WR reps. Later start rules (2, 3 yd/s) do not rescue
+  repeatability (ICC <= 0.26 within year) or the YAC link (-0.27 and -0.16 yd, intervals include zero).
+- **Average scores differ by Combine year** (DL 40 burst 5.96 in 2023, 5.45 in 2025). The cause is unknown. H-D1 is unchanged within year:
+  drill burst vs game burst rho +0.05 [-0.18, +0.26]; game burst vs pressure +0.34 [+0.07, +0.56] within class.
+- An independent recomputation from the raw CSVs matched the unshrunk estimates.
+
+Output: results/h_f1_results.json and results/h_f1_diagnostics.json.

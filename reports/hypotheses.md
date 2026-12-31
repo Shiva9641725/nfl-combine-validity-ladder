@@ -176,6 +176,16 @@ distance, θ, time to 90% exit speed. All are derived from smoothed x/y, not fro
 | Limits | Unblocked pressures are too rare (median 1 per player); time to pressure exists only for pressures |
 | Final conclusion | **Not supported.** The H-C3 conclusion holds for every pressure definition. See pressure_outcomes_followup.md. |
 
+### H-F1: Receiver burst and P98 acceleration vs yards after the catch (exploratory follow-up)
+| Field | Entry |
+|---|---|
+| Hypothesis ID | H-F1 (2026-12-30; specified in methodology.md section 8 after all earlier results were known; not preregistered) |
+| Research question | Do receivers with more burst or P98 acceleration in the tracked 40 gain more yards after the catch? |
+| Relevant positions | WR |
+| Results | YAC per catch: burst +0.01 yd per SD [-0.42, +0.44], P98 +0.14 [-0.25, +0.54], n = 38, Holm p = 0.71 each. One of four tests (P98 vs YAC over expected) had Holm p = 0.039, but that outcome is unreliable (split-half r = 0.05) and the result vanished within Combine year. |
+| Limits | Small sample; both predictors repeat poorly for receivers (ICC about 0.2) |
+| Final conclusion | **Not supported.** 40-yard burst and P98 acceleration are not usable predictors of YAC in this cohort. |
+
 ---
 
 ## Direction D: Lineman movement in games (follow-up, added 2026-12-30)
